@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwarmGraph — Knowledge Incubator</title>
+<meta name="description" content="Three-layer knowledge graph: data provenance, code structure, and vision doctrine. The complete Swarm & Bee intelligence map.">
+<meta property="og:title" content="SwarmGraph — Three-Layer Knowledge Graph">
+<meta property="og:image" content="https://swarmandbee.ai/og-image.png">
+<meta property="og:description" content="Three-layer knowledge graph: data provenance, code structure, and vision doctrine. The complete Swarm u0026 Bee intelligence map.">
+<meta property="og:url" content="https://swarmandbee.ai/graph/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SwarmGraph — Knowledge Incubator">
+<meta name="twitter:description" content="Interactive provenance graph. Trace any deed back through judges, silicon, and domains.">
+<meta name="twitter:image" content="https://swarmandbee.ai/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SwarmGraph — Knowledge Incubator","url":"https://swarmandbee.ai/graph/","description":"Three-layer knowledge graph: data provenance, code structure, and vision doctrine.","isPartOf":{"@id":"https://swarmandbee.ai/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://swarmandbee.ai/"},{"@type":"ListItem","position":2,"name":"Graph","item":"https://swarmandbee.ai/graph/"}]}}</script>
+<link rel="canonical" href="https://swarmandbee.ai/graph/">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--green:#22c55e;--blue:#4a9eff;--purple:#9b59b6;--red:#ef4444;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);overflow:hidden;height:100vh}
+
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100}
+.nav-logo{font-size:11px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:12px;font-size:9px}
+.nav-links a{color:var(--dim);text-decoration:none}.nav-links a:hover{color:var(--accent)}
+
+/* LAYER TABS */
+.tabs{position:fixed;top:44px;width:100%;display:flex;background:var(--card);border-bottom:1px solid var(--border);z-index:90}
+.tab{flex:1;padding:8px;text-align:center;font-size:9px;letter-spacing:2px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s}
+.tab:hover{background:rgba(212,160,23,0.03)}
+.tab.active{border-bottom-color:var(--accent);color:var(--accent)}
+.tab .count{font-size:11px;font-weight:700;display:block;margin-bottom:2px}
+
+/* STATS BAR */
+.stats{position:fixed;top:76px;width:100%;display:flex;gap:2px;padding:4px 8px;background:var(--bg);z-index:80}
+.st{flex:1;background:var(--card);border:1px solid var(--border);padding:6px 8px;text-align:center}
+.st-v{font-size:14px;font-weight:700}.st-v.g{color:var(--accent)}.st-v.gr{color:var(--green)}.st-v.b{color:var(--blue)}.st-v.p{color:var(--purple)}
+.st-l{font-size:7px;color:var(--dim);letter-spacing:1px;margin-top:1px}
+
+/* GRAPH AREA */
+.graph{position:fixed;top:110px;left:0;right:0;bottom:40px}
+.graph svg{width:100%;height:100%}
+
+/* LEGEND */
+.legend{position:fixed;bottom:40px;left:8px;display:flex;gap:12px;padding:6px 12px;background:rgba(9,9,18,0.9);border:1px solid var(--border);border-radius:4px;z-index:80}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:8px;color:var(--dim)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* INSPECTOR */
+.inspector{position:fixed;top:110px;right:0;width:260px;background:var(--card);border-left:1px solid var(--border);height:calc(100vh - 150px);overflow-y:auto;padding:12px;display:none;z-index:80}
+.inspector.open{display:block}
+.inspector-title{font-size:9px;letter-spacing:2px;color:var(--accent);margin-bottom:8px}
+.inspector-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);font-size:9px}
+.inspector-row:last-child{border:none}
+.inspector-key{color:var(--dim)}.inspector-val{color:var(--text);text-align:right;max-width:140px;word-break:break-all}
+
+/* TICKER */
+.ticker{position:fixed;bottom:0;width:100%;height:40px;background:var(--card);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:16px;font-size:9px;overflow:hidden;z-index:80}
+.ticker-item{white-space:nowrap}
+.ticker .rj{color:var(--accent)}.ticker .ho{color:#a88a14}.ticker .pr{color:var(--dim)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/" class="nav-logo">SWARMGRAPH</a>
+    <div class="nav-links">
+        <a href="/chain/">Arena</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/shop/">Shop</a>
+        <a href="/status/">Status</a>
+    </div>
+</div>
+
+<!-- LAYER TABS -->
+<div class="tabs">
+    <div class="tab active" onclick="switchLayer('data')"><span class="count" style="color:var(--accent)">518</span>DATA PROVENANCE</div>
+    <div class="tab" onclick="switchLayer('code')"><span class="count" style="color:var(--blue)">3,536</span>CODE STRUCTURE</div>
+    <div class="tab" onclick="switchLayer('vision')"><span class="count" style="color:var(--purple)">19</span>GLASS WALL</div>
+    <div class="tab" onclick="switchLayer('all')"><span class="count" style="color:var(--green)">4,073</span>ALL LAYERS</div>
+</div>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+    <div class="st"><div class="st-v g" id="s-weight">—</div><div class="st-l">TOTAL WEIGHT (lbs)</div></div>
+    <div class="st"><div class="st-v gr" id="s-classA">—</div><div class="st-l">CLASS A</div></div>
+    <div class="st"><div class="st-v" id="s-deeds">—</div><div class="st-l">DEEDS WEIGHED</div></div>
+    <div class="st"><div class="st-v g" id="s-harvest">—</div><div class="st-l">HARVEST VALUE</div></div>
+    <div class="st"><div class="st-v" id="s-domains">6</div><div class="st-l">DOMAINS</div></div>
+    <div class="st"><div class="st-v" id="s-batches">—</div><div class="st-l">BLOCKS</div></div>
+</div>
+
+<!-- GRAPH -->
+<div class="graph" id="graph-area"><svg id="svg"></svg></div>
+
+<!-- LEGEND -->
+<div class="legend" id="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Class A (heavy)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a88a14"></div>Class B (moderate)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--dim)"></div>Class C (light)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Scale</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Silicon</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Writer</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div>Domain</div>
+</div>
+
+<!-- INSPECTOR -->
+<div class="inspector" id="inspector">
+    <div class="inspector-title">NODE INSPECTOR</div>
+    <div id="inspector-content"><span style="color:var(--dim)">Click a node</span></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" id="ticker">
+    <span style="color:var(--green);animation:pulse 2s infinite">&#9679;</span>
+    <span id="ticker-text">Loading live feed...</span>
+</div>
+
+<script>
+const COLORS={
+    'deed':'#d4a017','domain':'#e67e22','judge':'#4a9eff','silicon':'#50c878',
+    'writer':'#ff6b6b','anchor':'#9b59b6','batch':'#7a5ab8',
+    'code_cluster':'#4a9eff','code_file':'#2a6a9a','code_func':'#1a4a7a',
+    'vision':'#9b59b6',
+};
+
+function weightColor(w){
+    if(w>=0.85)return '#d4a017';  // Class A — gold
+    if(w>=0.70)return '#a88a14';  // Class B — amber
+    return '#505068';              // Class C — dim
+}
+
+function nodeColor(n){
+    if(n.type==='deed')return weightColor(n.properties?.weight||0);
+    if(n.type==='domain'){
+        const m=n.properties?.maturity;
+        if(m==='HARVEST')return '#22c55e';
+        if(m==='GROWING')return '#d4a017';
+        return '#505068';
+    }
+    if(n.layer==='code')return '#4a9eff';
+    if(n.layer==='vision')return '#9b59b6';
+    return COLORS[n.type]||'#505068';
+}
+
+function nodeRadius(n){
+    if(n.type==='domain'){
+        const w=n.properties?.totalWeight||0;
+        return Math.max(14, Math.min(30, 14 + Math.sqrt(w) / 6));
+    }
+    if(n.type==='judge')return 14;
+    if(n.type==='writer')return 14;
+    if(n.type==='silicon')return 12;
+    if(n.layer==='code'&&n.size==='cluster')return 14;
+    if(n.layer==='code')return 6;
+    if(n.layer==='vision')return 12;
+    if(n.type==='deed'){
+        const w=n.properties?.weight||0;
+        if(w>=0.85)return 6;
+        if(w>=0.70)return 4;
+        return 2;
+    }
+    return 6;
+}
+
+function nodeLabel(n){
+    if(n.type==='domain'){
+        const name=n.properties?.name||n.id;
+        const w=Math.round(n.properties?.totalWeight||0);
+        const m=n.properties?.maturity||'';
+        return w>0?`${name} (${w.toLocaleString()} lbs)`:name;
+    }
+    if(n.type==='judge')return n.properties?.label||n.id;
+    if(n.type==='writer')return 'masterwriter:31b';
+    if(n.type==='silicon')return n.id.replace('silicon:','');
+    if(n.layer==='code'&&n.size==='cluster')return n.label||'';
+    if(n.layer==='vision')return n.label||'';
+    return '';
+}
+
+let graphData=null,simulation=null,currentLayer='data';
+let allNodes=[],allEdges=[];
+
+// CODE LAYER — pre-built from GitNexus repos
+const codeNodes=[
+    {id:'repo:SwarmChain',type:'code_cluster',layer:'code',size:'cluster',label:'SwarmChain',properties:{files:131,symbols:1934,clusters:105}},
+    {id:'repo:SwarmTribunal',type:'code_cluster',layer:'code',size:'cluster',label:'SwarmTribunal',properties:{files:11,symbols:94,clusters:12}},
+    {id:'repo:SwarmOS',type:'code_cluster',layer:'code',size:'cluster',label:'SwarmOS',properties:{files:24,symbols:443,clusters:22}},
+    {id:'repo:Gemma4',type:'code_cluster',layer:'code',size:'cluster',label:'Gemma-4-FTW',properties:{files:85,symbols:692,clusters:41}},
+    {id:'repo:SwarmKeeper',type:'code_cluster',layer:'code',size:'cluster',label:'SwarmKeeper',properties:{files:24,symbols:316,clusters:21}},
+    {id:'repo:Inspector',type:'code_cluster',layer:'code',size:'cluster',label:'Inspector',properties:{files:3,symbols:57,clusters:4}},
+    // Key modules
+    {id:'code:controller',layer:'code',label:'controller',type:'code_func'},{id:'code:verifier',layer:'code',label:'verifier',type:'code_func'},
+    {id:'code:reward_engine',layer:'code',label:'reward_engine',type:'code_func'},{id:'code:lineage',layer:'code',label:'lineage',type:'code_func'},
+    {id:'code:finality',layer:'code',label:'finality',type:'code_func'},{id:'code:economics',layer:'code',label:'economics',type:'code_func'},
+    {id:'code:tribunal_runner',layer:'code',label:'tribunal_runner',type:'code_func'},{id:'code:deed_recorder',layer:'code',label:'deed_recorder',type:'code_func'},
+    {id:'code:deed_api',layer:'code',label:'deed_api',type:'code_func'},{id:'code:shop_api',layer:'code',label:'shop_api',type:'code_func'},
+    {id:'code:geo_api',layer:'code',label:'geo_api',type:'code_func'},{id:'code:scoring_prompt',layer:'code',label:'scoring_prompt',type:'code_func'},
+    {id:'code:export_graph',layer:'code',label:'export_graph',type:'code_func'},{id:'code:watchdog',layer:'code',label:'watchdog',type:'code_func'},
+    {id:'code:calibrate',layer:'code',label:'calibrate',type:'code_func'},{id:'code:epoch',layer:'code',label:'epoch',type:'code_func'},
+];
+const codeEdges=[
+    {source:'repo:SwarmChain',target:'code:controller',type:'contains'},{source:'repo:SwarmChain',target:'code:verifier',type:'contains'},
+    {source:'repo:SwarmChain',target:'code:reward_engine',type:'contains'},{source:'repo:SwarmChain',target:'code:lineage',type:'contains'},
+    {source:'repo:SwarmChain',target:'code:finality',type:'contains'},{source:'repo:SwarmChain',target:'code:economics',type:'contains'},
+    {source:'repo:SwarmTribunal',target:'code:scoring_prompt',type:'contains'},
+    {source:'repo:Gemma4',target:'code:tribunal_runner',type:'contains'},{source:'repo:Gemma4',target:'code:deed_recorder',type:'contains'},
+    {source:'repo:Gemma4',target:'code:deed_api',type:'contains'},{source:'repo:Gemma4',target:'code:shop_api',type:'contains'},
+    {source:'repo:Gemma4',target:'code:geo_api',type:'contains'},{source:'repo:Gemma4',target:'code:export_graph',type:'contains'},
+    {source:'repo:Gemma4',target:'code:watchdog',type:'contains'},
+    {source:'repo:SwarmOS',target:'code:calibrate',type:'contains'},{source:'repo:SwarmOS',target:'code:epoch',type:'contains'},
+    {source:'code:tribunal_runner',target:'code:scoring_prompt',type:'uses'},{source:'code:deed_recorder',target:'code:deed_api',type:'feeds'},
+    {source:'code:controller',target:'code:finality',type:'calls'},{source:'code:controller',target:'code:reward_engine',type:'calls'},
+];
+
+// VISION LAYER
+const visionNodes=[
+    {id:'vis:doctrine',layer:'vision',label:'DOCTRINE',type:'vision',properties:{desc:'Six roles, one tribunal'}},
+    {id:'vis:hive',layer:'vision',label:'HIVE',type:'vision',properties:{desc:'Biology = architecture = product'}},
+    {id:'vis:arena',layer:'vision',label:'ARENA',type:'vision',properties:{desc:'Convergence through elimination'}},
+    {id:'vis:genesis',layer:'vision',label:'GENESIS',type:'vision',properties:{desc:'First titled pair'}},
+    {id:'vis:swarmos',layer:'vision',label:'SWARMOS',type:'vision',properties:{desc:'HiveOS for AI mining'}},
+    {id:'vis:swarmeval',layer:'vision',label:'SWARMEVAL',type:'vision',properties:{desc:'Combat evaluation'}},
+    {id:'vis:location',layer:'vision',label:'PROOF OF LOCATION',type:'vision',properties:{desc:'The XYZ Effect'}},
+    {id:'vis:glasswll',layer:'vision',label:'GLASS WALL',type:'vision',properties:{desc:'The process IS the product'}},
+];
+const visionEdges=[
+    {source:'vis:doctrine',target:'vis:arena',type:'defines'},{source:'vis:doctrine',target:'vis:hive',type:'defines'},
+    {source:'vis:hive',target:'vis:swarmos',type:'implements'},{source:'vis:arena',target:'vis:swarmeval',type:'implements'},
+    {source:'vis:genesis',target:'vis:glasswll',type:'proves'},{source:'vis:location',target:'vis:swarmeval',type:'measures'},
+    {source:'vis:glasswll',target:'vis:location',type:'enables'},
+];
+
+async function loadData(){
+    try{
+        const[dataResp,statsResp]=await Promise.all([
+            fetch('swarmgraph_data.json').then(r=>r.json()),
+            fetch('/deed/api/stats').then(r=>r.json())
+        ]);
+        graphData=dataResp;
+
+        // Update stats
+        document.getElementById('s-deeds').textContent=statsResp.total.toLocaleString();
+        document.getElementById('s-batches').textContent=statsResp.batches;
+        document.getElementById('s-domains').textContent=Object.keys(statsResp.domains).length;
+        // Weight stats from graph data
+        if(graphData&&graphData.summary){
+            const wc=graphData.summary.weight_classes||{};
+            document.getElementById('s-weight').textContent=Math.round(wc.totalWeight||0).toLocaleString();
+            document.getElementById('s-classA').textContent=(wc.classA||0).toLocaleString();
+            document.getElementById('s-harvest').textContent='$'+(wc.harvestValue||0).toFixed(0);
+        }
+
+        // Mark data layer on nodes
+        const dataN=graphData.nodes.map(n=>({...n,layer:'data'}));
+        const dataE=graphData.edges.map(e=>({...e}));
+
+        allNodes=[...dataN,...codeNodes,...visionNodes];
+        allEdges=[...dataE,...codeEdges,...visionEdges];
+
+        // Cross-layer edges (data ↔ code ↔ vision)
+        allEdges.push({source:'judge:gemma3:12b',target:'code:scoring_prompt',type:'uses_prompt'});
+        allEdges.push({source:'judge:qwen2.5:32b',target:'code:scoring_prompt',type:'uses_prompt'});
+        allEdges.push({source:'code:tribunal_runner',target:'vis:arena',type:'implements'});
+        allEdges.push({source:'code:deed_recorder',target:'vis:glasswll',type:'implements'});
+        allEdges.push({source:'domain:medical',target:'vis:location',type:'proves'});
+        allEdges.push({source:'domain:grants',target:'vis:location',type:'proves'});
+
+        renderGraph('data');
+        updateTicker(statsResp);
+    }catch(e){console.error(e)}
+}
+
+function switchLayer(layer){
+    currentLayer=layer;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    event.target.closest('.tab').classList.add('active');
+
+    // Update legend
+    const leg=document.getElementById('legend');
+    if(layer==='code'){
+        leg.innerHTML='<div class="legend-item"><div class="legend-dot" style="background:#4a9eff"></div>Repo</div><div class="legend-item"><div class="legend-dot" style="background:#1a4a7a"></div>Module</div>';
+    }else if(layer==='vision'){
+        leg.innerHTML='<div class="legend-item"><div class="legend-dot" style="background:#9b59b6"></div>Doctrine</div>';
+    }else{
+        leg.innerHTML='<div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Class A (≥0.85)</div><div class="legend-item"><div class="legend-dot" style="background:#a88a14"></div>Class B (0.70-0.84)</div><div class="legend-item"><div class="legend-dot" style="background:var(--dim)"></div>Class C (&lt;0.70)</div><div class="legend-item"><div class="legend-dot" style="background:#4a9eff"></div>Scale</div><div class="legend-item"><div class="legend-dot" style="background:#50c878"></div>Silicon</div><div class="legend-item"><div class="legend-dot" style="background:#e67e22"></div>Domain</div>';
+    }
+
+    renderGraph(layer);
+}
+
+function renderGraph(layer){
+    const svg=d3.select('#svg');
+    svg.selectAll('*').remove();
+    const container=document.getElementById('graph-area');
+    const W=container.clientWidth,H=container.clientHeight;
+    svg.attr('viewBox',[0,0,W,H]);
+
+    // Filter nodes/edges by layer
+    let nodes,edges;
+    if(layer==='all'){
+        nodes=allNodes.filter(n=>n.type!=='deed'||Math.random()<0.3); // sample deeds
+        edges=allEdges;
+    }else if(layer==='data'){
+        nodes=allNodes.filter(n=>n.layer==='data');
+        edges=allEdges.filter(e=>{
+            const sn=allNodes.find(n=>n.id===e.source||n.id===e.source?.id);
+            return sn&&sn.layer==='data';
+        });
+    }else if(layer==='code'){
+        nodes=codeNodes;
+        edges=codeEdges;
+    }else{
+        nodes=visionNodes;
+        edges=visionEdges;
+    }
+
+    const nodeData=nodes.map(n=>({...n}));
+    const nodeIds=new Set(nodeData.map(n=>n.id));
+    const linkData=edges.filter(e=>{
+        const sid=typeof e.source==='string'?e.source:e.source?.id;
+        const tid=typeof e.target==='string'?e.target:e.target?.id;
+        return nodeIds.has(sid)&&nodeIds.has(tid);
+    }).map(e=>({source:typeof e.source==='string'?e.source:e.source.id,target:typeof e.target==='string'?e.target:e.target.id,type:e.type}));
+
+    if(simulation)simulation.stop();
+    simulation=d3.forceSimulation(nodeData)
+        .force('link',d3.forceLink(linkData).id(d=>d.id).distance(layer==='code'?80:layer==='vision'?120:30).strength(0.3))
+        .force('charge',d3.forceManyBody().strength(layer==='code'?-200:layer==='vision'?-300:-40))
+        .force('center',d3.forceCenter(W/2,H/2))
+        .force('collision',d3.forceCollide().radius(d=>nodeRadius(d)+2));
+
+    const g=svg.append('g');
+
+    // Zoom
+    svg.call(d3.zoom().scaleExtent([0.2,5]).on('zoom',e=>g.attr('transform',e.transform)));
+
+    const link=g.append('g').selectAll('line').data(linkData).join('line')
+        .attr('stroke',d=>d.type==='uses_prompt'||d.type==='implements'?'#d4a01740':'#1a1a2a')
+        .attr('stroke-width',d=>d.type==='uses_prompt'||d.type==='implements'?1.5:0.5)
+        .attr('stroke-dasharray',d=>d.type==='implements'?'4,4':'none');
+
+    const node=g.append('g').selectAll('g').data(nodeData).join('g')
+        .call(d3.drag().on('start',(e,d)=>{if(!e.active)simulation.alphaTarget(0.3).restart();d.fx=d.x;d.fy=d.y})
+            .on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y}).on('end',(e,d)=>{if(!e.active)simulation.alphaTarget(0);d.fx=null;d.fy=null}))
+        .on('click',(e,d)=>inspect(d));
+
+    node.append('circle').attr('r',d=>nodeRadius(d)).attr('fill',d=>nodeColor(d)).attr('fill-opacity',0.8)
+        .attr('stroke',d=>nodeColor(d)).attr('stroke-opacity',0.3).attr('stroke-width',2);
+
+    node.filter(d=>nodeLabel(d)).append('text').text(d=>nodeLabel(d))
+        .attr('dy',d=>nodeRadius(d)+10).attr('text-anchor','middle')
+        .attr('font-family','var(--mono)').attr('font-size','8px').attr('fill','var(--dim)');
+
+    simulation.on('tick',()=>{
+        link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+        node.attr('transform',d=>`translate(${d.x},${d.y})`);
+    });
+}
+
+function inspect(node){
+    const ins=document.getElementById('inspector');
+    ins.classList.add('open');
+    const p=node.properties||{};
+    let html=`<div class="inspector-row"><span class="inspector-key">ID</span><span class="inspector-val">${node.id}</span></div>`;
+    html+=`<div class="inspector-row"><span class="inspector-key">TYPE</span><span class="inspector-val">${node.type||node.layer}</span></div>`;
+    html+=`<div class="inspector-row"><span class="inspector-key">LAYER</span><span class="inspector-val" style="color:${node.layer==='data'?'var(--accent)':node.layer==='code'?'var(--blue)':'var(--purple)'}">${(node.layer||'').toUpperCase()}</span></div>`;
+    for(const[k,v]of Object.entries(p)){
+        if(v!==null&&v!==undefined)html+=`<div class="inspector-row"><span class="inspector-key">${k}</span><span class="inspector-val">${v}</span></div>`;
+    }
+    document.getElementById('inspector-content').innerHTML=html;
+}
+
+function updateTicker(stats){
+    const t=document.getElementById('ticker-text');
+    t.innerHTML=`<span class="rj">${stats.total.toLocaleString()}</span> deeds | <span class="rj">${(stats.tiers['royal-jelly']||0).toLocaleString()}</span> RJ | ${stats.batches} batches | ${Object.keys(stats.domains).length} domains | <span style="color:var(--blue)">3,536</span> code nodes | <span style="color:var(--purple)">19</span> doctrine docs`;
+}
+
+// Auto-refresh stats
+setInterval(async()=>{
+    try{
+        const s=await fetch('/deed/api/stats').then(r=>r.json());
+        document.getElementById('s-deeds').textContent=s.total.toLocaleString();
+        document.getElementById('s-rj').textContent=(s.tiers['royal-jelly']||0).toLocaleString();
+        document.getElementById('s-batches').textContent=s.batches;
+        updateTicker(s);
+    }catch(e){}
+},15000);
+
+loadData();
+</script>
+</body>
+</html>

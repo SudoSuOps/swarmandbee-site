@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwarmEnergy — Compute Economics | Swarm & Bee</title>
+<meta name="description" content="Real-time energy economics for AI training data production. Cost per deed, watts per pair, fleet power draw. The real cost of defendable AI.">
+<meta property="og:title" content="SwarmEnergy — Real Compute Economics">
+<meta property="og:description" content="$0.00008 per deed. 1,260 pairs per kWh. The real energy cost of defendable AI training data.">
+<link rel="canonical" href="https://swarmandbee.ai/energy/">
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--green:#22c55e;--red:#ef4444;--blue:#4a9eff;--orange:#f97316;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh}
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.nav-logo{font-size:11px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:12px;font-size:9px}
+.nav-links a{color:var(--dim);text-decoration:none}.nav-links a:hover{color:var(--accent)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.main{max-width:900px;margin:0 auto;padding:60px 16px 40px}
+h1{font-size:24px;font-weight:700;margin-bottom:4px}
+h1 em{color:var(--accent);font-style:normal}
+.sub{font-size:11px;color:var(--dim);margin-bottom:24px}
+
+/* BIG NUMBERS */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.hero-stat{background:var(--card);border:1px solid var(--border);padding:16px;text-align:center}
+.hero-stat-val{font-size:22px;font-weight:800}
+.hero-stat-lbl{font-size:7px;color:var(--dim);letter-spacing:2px;margin-top:4px}
+
+/* FLEET POWER */
+.fleet{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:16px}
+.gpu-row{background:var(--card);border:1px solid var(--border);padding:12px 16px;display:grid;grid-template-columns:100px 80px 1fr 60px 60px;gap:8px;align-items:center;font-size:10px}
+.gpu-name{font-weight:700}.gpu-role{color:var(--dim)}
+.gpu-bar-wrap{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.gpu-bar{height:100%;border-radius:4px;transition:width 1s}
+.gpu-watts{text-align:right;font-weight:700}
+.gpu-cost{text-align:right;color:var(--dim);font-size:9px}
+
+/* ECONOMICS */
+.econ-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:16px}
+.econ{background:var(--card);border:1px solid var(--border);padding:14px;text-align:center}
+.econ-val{font-size:16px;font-weight:700;margin-bottom:2px}
+.econ-lbl{font-size:8px;color:var(--dim);letter-spacing:1px}
+
+/* REVENUE vs COST */
+.rev-box{background:var(--card);border:1px solid var(--accent);padding:16px;margin-bottom:16px}
+.rev-title{font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:10px}
+.rev-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:11px}
+.rev-row:last-child{border:none}
+.rev-k{color:var(--dim)}.rev-v{font-weight:600}
+.rev-v.green{color:var(--green)}.rev-v.gold{color:var(--accent)}
+
+/* CHART */
+.chart-box{background:var(--card);border:1px solid var(--border);padding:16px;margin-bottom:16px}
+.chart-title{font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:10px}
+.chart-bars{display:flex;align-items:flex-end;gap:3px;height:100px}
+.chart-bar{flex:1;border-radius:2px 2px 0 0;min-width:6px;position:relative;transition:height 1s}
+.chart-bar:hover{opacity:0.8}
+
+/* EXPERIMENT */
+.experiment{background:var(--card);border:1px solid var(--blue);padding:16px;margin-bottom:16px}
+.exp-title{font-size:8px;letter-spacing:3px;color:var(--blue);margin-bottom:10px}
+
+.footer{text-align:center;padding:20px;font-size:8px;color:var(--dim);letter-spacing:1px}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:700px){.hero-stats{grid-template-columns:1fr 1fr}.econ-grid{grid-template-columns:1fr}.gpu-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="nav">
+    <a href="/" class="nav-logo"><span class="live-dot"></span>SWARMENERGY</a>
+    <div class="nav-links"><a href="/chain/">Arena</a><a href="/deed/">Deeds</a><a href="/shop/">Shop</a><a href="/status/">Status</a></div>
+</div>
+<div class="main">
+    <h1>Compute <em>Economics</em></h1>
+    <div class="sub">Real energy. Real cost. Every deed has a cost-to-mint in watts. Auto-refreshes every 15 seconds.</div>
+
+    <!-- BIG NUMBERS -->
+    <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-val" style="color:var(--accent)" id="h-fleet">—</div><div class="hero-stat-lbl">FLEET WATTS</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" style="color:var(--green)" id="h-cpd">—</div><div class="hero-stat-lbl">COST / DEED</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" id="h-ppk">—</div><div class="hero-stat-lbl">PAIRS / KWH</div></div>
+        <div class="hero-stat"><div class="hero-stat-val" id="h-daily">—</div><div class="hero-stat-lbl">DAILY COST</div></div>
+    </div>
+
+    <!-- FLEET POWER DRAW -->
+    <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">FLEET POWER — LIVE</div>
+    <div class="fleet" id="fleet"></div>
+
+    <!-- ECONOMICS -->
+    <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin:16px 0 8px">DEED ECONOMICS</div>
+    <div class="econ-grid" id="econ"></div>
+
+    <!-- REVENUE vs COST -->
+    <div class="rev-box">
+        <div class="rev-title">REVENUE vs ENERGY COST</div>
+        <div id="revenue"></div>
+    </div>
+
+    <!-- THROUGHPUT / ENERGY CHART -->
+    <div class="chart-box">
+        <div class="chart-title">DEEDS PER HOUR — ENERGY OUTPUT</div>
+        <div class="chart-bars" id="throughput-chart"></div>
+        <div style="display:flex;gap:3px;margin-top:4px" id="chart-labels"></div>
+    </div>
+
+    <!-- CUMULATIVE -->
+    <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">ALL TIME TOTALS</div>
+    <div class="econ-grid" id="totals"></div>
+
+    <!-- EXPERIMENT -->
+    <div class="experiment">
+        <div class="exp-title">UPCOMING EXPERIMENT — SLOW COOK vs FAST COOK</div>
+        <div style="font-size:11px;color:var(--dim);line-height:1.8">
+            <strong style="color:var(--text)">Does energy profile affect model quality?</strong><br>
+            Same 35,957 Royal Jelly pairs. Same architecture. Different power cap.<br><br>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div style="background:var(--bg);border:1px solid var(--border);padding:10px">
+                    <div style="font-size:8px;color:var(--accent);letter-spacing:2px">SLOW COOK (300W)</div>
+                    <div>~56 hours | 16.8 kWh | $1.68</div>
+                    <div>eval_loss: 0.5194 (and counting)</div>
+                </div>
+                <div style="background:var(--bg);border:1px solid var(--border);padding:10px">
+                    <div style="font-size:8px;color:var(--orange);letter-spacing:2px">FAST COOK (575W)</div>
+                    <div>~35 hours | 20.1 kWh | $2.01</div>
+                    <div>eval_loss: TBD (after slow cook)</div>
+                </div>
+            </div>
+            <div style="margin-top:8px;color:var(--text)">Does the slow cook produce a better location? The energy tracker will tell us.</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    SWARMENERGY · <a href="/">swarmandbee.ai</a> · <a href="https://x.com/swarmandbee">@swarmandbee</a><br><br>
+    <span style="color:var(--accent)">Energy is the proof of work.</span>
+</div>
+
+<script>
+async function refresh(){
+    try{
+        const[energy,quality]=await Promise.all([
+            fetch('/deed/api/energy').then(r=>r.json()),
+            fetch('/deed/api/quality').then(r=>r.json())
+        ]);
+
+        const f=energy.fleet, e=energy.economics, t=energy.totals;
+
+        // Hero
+        document.getElementById('h-fleet').textContent=f.total_watts+'W';
+        document.getElementById('h-cpd').textContent='$'+e.cost_per_deed.toFixed(6);
+        document.getElementById('h-ppk').textContent=e.pairs_per_kwh.toLocaleString();
+        document.getElementById('h-daily').textContent='$'+e.cost_per_day.toFixed(2);
+
+        // Fleet
+        const components=[
+            {name:'GPU 0',watts:f.gpu0.watts,role:f.gpu0.role,max:600,color:'#ff6b4a'},
+            {name:'GPU 1',watts:f.gpu1.watts,role:f.gpu1.role,max:600,color:'#4a9eff'},
+            {name:'WHALE',watts:f.whale.watts,role:f.whale.role,max:370,color:'#9b59b6'},
+            {name:'XEON',watts:f.cpu.watts,role:f.cpu.role,max:350,color:'#d4a017'},
+            {name:'EDGE',watts:f.edge.watts,role:f.edge.role,max:100,color:'#22c55e'},
+            {name:'NAS',watts:f.nas.watts,role:f.nas.role,max:100,color:'#505068'},
+        ];
+        document.getElementById('fleet').innerHTML=components.map(c=>{
+            const pct=Math.round(c.watts/c.max*100);
+            const cost=(c.watts/1000*0.10*24).toFixed(2);
+            return '<div class="gpu-row"><span class="gpu-name" style="color:'+c.color+'">'+c.name+'</span><span class="gpu-watts" style="color:'+c.color+'">'+c.watts+'W</span><div class="gpu-bar-wrap"><div class="gpu-bar" style="width:'+pct+'%;background:'+c.color+'"></div></div><span class="gpu-watts">'+pct+'%</span><span class="gpu-cost">$'+cost+'/d</span></div>';
+        }).join('')+'<div class="gpu-row" style="border-color:var(--accent)"><span class="gpu-name" style="color:var(--accent)">TOTAL</span><span class="gpu-watts" style="color:var(--accent)">'+f.total_watts+'W</span><div></div><span></span><span class="gpu-cost" style="color:var(--accent)">$'+e.cost_per_day.toFixed(2)+'/d</span></div>';
+
+        // Economics
+        document.getElementById('econ').innerHTML=
+            '<div class="econ"><div class="econ-val" style="color:var(--green)">$'+e.cost_per_deed.toFixed(6)+'</div><div class="econ-lbl">COST PER DEED</div></div>'+
+            '<div class="econ"><div class="econ-val">'+e.pairs_per_kwh.toLocaleString()+'</div><div class="econ-lbl">PAIRS PER KWH</div></div>'+
+            '<div class="econ"><div class="econ-val">'+(e.wh_per_deed||0).toFixed(2)+' Wh</div><div class="econ-lbl">ENERGY PER DEED</div></div>'+
+            '<div class="econ"><div class="econ-val">$'+e.cost_per_hour.toFixed(4)+'</div><div class="econ-lbl">FLEET COST / HOUR</div></div>'+
+            '<div class="econ"><div class="econ-val">'+e.deeds_last_hour.toLocaleString()+'</div><div class="econ-lbl">DEEDS LAST HOUR</div></div>'+
+            '<div class="econ"><div class="econ-val">$'+(e.kwh_rate||0.10).toFixed(2)+'</div><div class="econ-lbl">RATE ($/KWH)</div></div>';
+
+        // Revenue vs Cost
+        const starterMargin=((29-e.cost_per_deed*1000)/29*100).toFixed(1);
+        const proMargin=((49-e.cost_per_deed*2500)/49*100).toFixed(1);
+        const daysPerSale=Math.round(29/e.cost_per_day);
+        document.getElementById('revenue').innerHTML=
+            '<div class="rev-row"><span class="rev-k">Starter ($29 / 1,000 pairs)</span><span class="rev-v">Cost: $'+(e.cost_per_deed*1000).toFixed(4)+' | <span class="green">Margin: '+starterMargin+'%</span></span></div>'+
+            '<div class="rev-row"><span class="rev-k">Professional ($49 / 2,500 pairs)</span><span class="rev-v">Cost: $'+(e.cost_per_deed*2500).toFixed(4)+' | <span class="green">Margin: '+proMargin+'%</span></span></div>'+
+            '<div class="rev-row"><span class="rev-k">One Starter sale covers</span><span class="rev-v gold">'+daysPerSale+' days of fleet operation</span></div>'+
+            '<div class="rev-row"><span class="rev-k">Monthly fleet cost</span><span class="rev-v">$'+e.cost_per_day.toFixed(2)+' × 30 = $'+(e.cost_per_day*30).toFixed(2)+'</span></div>'+
+            '<div class="rev-row"><span class="rev-k">Break-even</span><span class="rev-v gold">'+Math.ceil(e.cost_per_day*30/29)+' Starter packages/month</span></div>';
+
+        // Throughput chart
+        const tp=quality.throughput||[];
+        if(tp.length>0){
+            const maxC=Math.max(...tp.map(t=>t.count),1);
+            document.getElementById('throughput-chart').innerHTML=tp.map(t=>{
+                const h=Math.max(4,Math.round(t.count/maxC*96));
+                const kwh=(t.count*(e.wh_per_deed||0.8)/1000).toFixed(2);
+                return '<div class="chart-bar" style="height:'+h+'px;background:var(--accent)" title="'+t.count+' deeds = '+kwh+' kWh"></div>';
+            }).join('');
+            document.getElementById('chart-labels').innerHTML=tp.map(t=>'<span style="flex:1;text-align:center;font-size:6px;color:var(--dim)">'+t.hour.slice(11,16)+'</span>').join('');
+        }
+
+        // Totals
+        document.getElementById('totals').innerHTML=
+            '<div class="econ"><div class="econ-val" style="color:var(--accent)">'+t.total_deeds.toLocaleString()+'</div><div class="econ-lbl">TOTAL DEEDS</div></div>'+
+            '<div class="econ"><div class="econ-val">'+t.total_energy_kwh+' kWh</div><div class="econ-lbl">TOTAL ENERGY</div></div>'+
+            '<div class="econ"><div class="econ-val" style="color:var(--green)">$'+t.total_cost.toFixed(2)+'</div><div class="econ-lbl">TOTAL FLEET COST</div></div>';
+
+    }catch(e){console.error(e)}
+}
+refresh();
+setInterval(refresh,15000);
+</script>
+</body>
+</html>

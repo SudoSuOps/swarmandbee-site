@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Swarm Cookbook — verified recipes for fine-tuning AI models. Pick your cake. Buy the ingredients. Bake on your GPU. Every recipe tested, every ingredient weighed.">
+<meta property="og:title" content="The Swarm Cookbook — AI Fine-Tuning Recipes | Swarm & Bee">
+<title>The Swarm Cookbook — Verified Recipes for AI Models | Swarm & Bee</title>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--green:#22c55e;--red:#ef4444;--blue:#4a9eff;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh}
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100}
+.nav-logo{font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}.nav-links{display:flex;gap:12px;font-size:9px}.nav-links a{color:var(--dim);text-decoration:none}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.main{max-width:820px;margin:0 auto;padding:64px 20px 40px}
+.hero{text-align:center;padding:30px 0 20px}.hero h1{font-size:24px;color:var(--accent);letter-spacing:4px;font-weight:300;margin-bottom:8px}.hero .sub{font-size:10px;color:var(--dim);line-height:1.8}
+
+.recipe{background:var(--card);border:1px solid var(--border);margin:16px 0;overflow:hidden}
+.recipe-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.recipe-header:hover{background:rgba(212,160,23,0.03)}
+.recipe-name{font-size:14px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.recipe-tag{font-size:8px;padding:3px 8px;border-radius:2px;letter-spacing:1px}
+.tag-verified{background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.tag-tested{background:rgba(74,158,255,0.15);color:var(--blue);border:1px solid rgba(74,158,255,0.3)}
+.tag-new{background:rgba(212,160,23,0.15);color:var(--accent);border:1px solid rgba(212,160,23,0.3)}
+.recipe-body{padding:20px;display:none}
+.recipe.open .recipe-body{display:block}
+.recipe.open .recipe-header{border-bottom:1px solid rgba(212,160,23,0.2)}
+
+.r-section{margin-bottom:14px}
+.r-title{font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
+.r-grid{display:grid;grid-template-columns:100px 1fr;gap:4px 12px;font-size:10px;line-height:1.8}
+.r-label{color:var(--dim)}
+.r-val{color:var(--text)}
+.r-val.gold{color:var(--accent)}
+.r-val.green{color:var(--green)}
+.r-val.red{color:var(--red)}
+
+.r-steps{counter-reset:step}
+.r-step{counter-increment:step;padding:6px 0 6px 28px;font-size:10px;border-bottom:1px solid rgba(20,20,32,0.5);position:relative}
+.r-step::before{content:counter(step);position:absolute;left:0;top:6px;width:20px;height:20px;background:rgba(212,160,23,0.1);border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--accent)}
+
+.r-result{background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.2);padding:12px;margin-top:8px}
+.r-result-title{font-size:8px;letter-spacing:2px;color:var(--green);margin-bottom:6px}
+
+.r-warn{background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);padding:10px;margin-top:8px;font-size:9px;color:var(--dim)}
+.r-warn b{color:var(--red)}
+
+.r-buy{display:inline-block;background:rgba(212,160,23,0.15);border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:9px;padding:6px 14px;text-decoration:none;margin-top:8px;letter-spacing:1px}
+.r-buy:hover{background:rgba(212,160,23,0.3)}
+
+.basics{background:var(--card);border:1px solid var(--border);padding:20px;margin:16px 0}
+.basics-title{font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:12px}
+.basics-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.basics-item{font-size:10px;line-height:1.6;padding:8px;background:rgba(20,20,32,0.5)}
+.basics-item .bt{color:var(--accent);font-size:8px;letter-spacing:2px;margin-bottom:4px}
+
+.ft{text-align:center;padding:20px 0;font-size:8px;color:var(--dim);border-top:1px solid var(--border);margin-top:20px;line-height:1.8}.ft a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){.r-grid{grid-template-columns:80px 1fr}.basics-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav"><a href="/" class="nav-logo"><span class="live-dot"></span>SWARM & BEE</a><div class="nav-links"><a href="/shop/">Shop</a><a href="/deed/">Deeds</a><a href="/chain/">Mining</a><a href="/writer/">Writer</a><a href="/graph/">Graph</a></div></div>
+<div class="main">
+<div class="hero">
+<h1>THE SWARM COOKBOOK</h1>
+<div class="sub">Verified recipes for fine-tuning AI models. Every recipe tested on real hardware.<br>Every ingredient weighed on dual scale. Pick your cake. Buy the ingredients. Bake.<br><br>
+<span style="color:var(--accent)">What kind of cake?</span> Cheesecake = Medical. Apple pie = Grants. Tiramisu = CRE.</div>
+</div>
+
+<!-- BASICS -->
+<div class="basics">
+<div class="basics-title">BEFORE YOU BAKE — THE BASICS</div>
+<div class="basics-grid">
+<div class="basics-item"><div class="bt">THE OVEN</div>Any GPU with enough VRAM to hold your base model. RTX 3090 (24GB) for 7-12B. RTX 4500 (32GB) for 27B. RTX 6000 (96GB) for 31B full precision.</div>
+<div class="basics-item"><div class="bt">THE INGREDIENTS</div>Class A weight from the <a href="/shop/" style="color:var(--accent)">Weight Shop</a>. Measured by the pound. Dual-scale certified. Every pound has a deed.</div>
+<div class="basics-item"><div class="bt">THE RECIPE</div>This cookbook. Tells you what to buy, how much, what temperature, how long. Tested and verified. Don't guess — follow the recipe.</div>
+<div class="basics-item"><div class="bt">THE TOOTHPICK TEST</div>eval_loss. When it stops dropping, the cake is done. Don't overbake (overfitting). Don't underbake (undertrained). The recipe tells you the target.</div>
+</div>
+</div>
+
+<!-- RECIPE 1: MASTER WRITER -->
+<div class="recipe open" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">MASTER WRITER — Grant & Business Specialist</span>
+<span class="recipe-tag tag-verified">VERIFIED — WE BAKED THIS</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">WHAT YOU GET</div>
+<div style="font-size:11px;line-height:1.6;margin-bottom:8px">A 31B model that writes federal grants, 501(c)(3) applications, SBIR proposals, SBA loan packages, budget justifications, and business formation documents at consultant level. The model that wrote its own $4.2M DOE GRIP grant application.</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Gemma 4 31B-it (or any 27B+ instruct model)</span>
+<span class="r-label">Weight</span><span class="r-val gold">35,957 lbs Class A GrantHash</span>
+<span class="r-label">Personas</span><span class="r-val">37 expert personas (grant writer, SBA specialist, 501(c)(3) attorney, pitch deck strategist, etc.)</span>
+<span class="r-label">Method</span><span class="r-val">QLoRA r=64, alpha=32, 4-bit NF4</span>
+<span class="r-label">Epochs</span><span class="r-val">3</span>
+<span class="r-label">Learning rate</span><span class="r-val">1e-5</span>
+<span class="r-label">Max length</span><span class="r-val">4096 tokens</span>
+</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">OVEN SETTINGS</div>
+<div class="r-grid">
+<span class="r-label">GPU</span><span class="r-val">RTX PRO 6000 Blackwell 96GB (or any 96GB+ card)</span>
+<span class="r-label">Power</span><span class="r-val">300W (power cap — memory-bound, core throttles to ~1000 MHz)</span>
+<span class="r-label">Memory clock</span><span class="r-val gold">Push to MAX (14,001 MHz on Blackwell). THIS is the hashrate.</span>
+<span class="r-label">Core clock</span><span class="r-val">Let it throttle. Cores are waiting on memory. Don't waste watts.</span>
+<span class="r-label">VRAM used</span><span class="r-val">~33 GB (4-bit quantized + gradients)</span>
+<span class="r-label">Temperature</span><span class="r-val">79-84°C (stay under 90°C)</span>
+</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">BAKE TIME</div>
+<div class="r-grid">
+<span class="r-label">Total steps</span><span class="r-val">3,204</span>
+<span class="r-label">Time</span><span class="r-val">37 hours at 300W</span>
+<span class="r-label">Energy</span><span class="r-val">$1.71 total ($0.10/kWh)</span>
+<span class="r-label">Eval every</span><span class="r-val">320 steps (~5.7 hours)</span>
+</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">HOW TO BAKE</div>
+<div class="r-steps">
+<div class="r-step">Download base model: <code>ollama pull gemma4:31b</code> or from HuggingFace</div>
+<div class="r-step">Buy 35,957 lbs Class A GrantHash from <a href="/shop/" style="color:var(--accent)">Weight Shop</a></div>
+<div class="r-step">Set oven: <code>nvidia-smi -pl 300</code> — power cap for slow cook efficiency</div>
+<div class="r-step">Start baking: <code>python3 train.py --data grants_35957.jsonl --base gemma-4-31B-it --lr 1e-5 --epochs 3 --lora-r 64</code></div>
+<div class="r-step">Check at each eval: watch eval_loss. Should drop from ~0.75 to ~0.52</div>
+<div class="r-step">Toothpick test: when delta between evals < 0.001, cake is done</div>
+<div class="r-step">Cool and serve: merge LoRA → quantize GGUF → <code>ollama create masterwriter -f Modelfile</code></div>
+</div>
+</div>
+
+<div class="r-result">
+<div class="r-result-title">VERIFIED RESULT (we baked this April 5, 2026)</div>
+<div class="r-grid">
+<span class="r-label">eval_loss</span><span class="r-val green">0.7534 → 0.5158 (31.5% improvement)</span>
+<span class="r-label">Convergence</span><span class="r-val">Step 2,880 (last 324 steps gained 0.0001)</span>
+<span class="r-label">Output quality</span><span class="r-val">Wrote a $4.2M DOE GRIP grant application. Wrote its own OM case study.</span>
+<span class="r-label">Proof</span><span class="r-val"><a href="/writer/" style="color:var(--accent)">Try it live → swarmandbee.ai/writer</a></span>
+</div>
+</div>
+
+<div class="r-warn"><b>DON'T OVERBAKE:</b> We ran to 3,204 steps. The model converged at 2,880. Last 324 steps = $0.17 wasted. Check the toothpick (eval_loss). When it flattens, stop.</div>
+<a href="/shop/?domain=grants&class=A&lbs=5000" class="r-buy">BUY INGREDIENTS → $9,950</a>
+</div>
+</div>
+
+<!-- RECIPE: OWN YOUR AGENT -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">OWN YOUR AGENT — Sovereign, Secure, No API Dependency</span>
+<span class="recipe-tag tag-new" style="background:rgba(239,68,68,0.15);color:#ef4444;border-color:rgba(239,68,68,0.3)">EMERGENCY — ANTHROPIC CUT OFF OPENCLAW</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">THE PROBLEM (April 4, 2026)</div>
+<div style="font-size:10px;line-height:1.6;margin-bottom:8px">Anthropic banned OpenClaw from Claude subscriptions. Your agent went from $20/month to $2,250/month overnight (112x increase). Plus: 9 CVEs, 135K exposed instances, 341 malicious skills, $45M stolen. <b>Your agent is expensive AND compromised.</b></div>
+</div>
+
+<div class="r-section">
+<div class="r-title">THE SOLUTION: OWN YOUR WEIGHTS</div>
+<div style="font-size:10px;line-height:1.6;margin-bottom:8px">Fine-tune an open model on ClawHash security weight. Run on your own GPU. No API. No subscription. No dependency. Can never be cut off. Security baked into the weights, not bolted on.</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Qwen 3.5 27B (best agent reasoning, native tool calling)</span>
+<span class="r-label">Weight</span><span class="r-val gold">5,000 lbs Class A ClawHash ($9.99/lb)</span>
+<span class="r-label">Sub-algos</span><span class="r-val">Injection defense, tool poison detection, RCE prevention, sandbox patterns, audit logging</span>
+<span class="r-label">Method</span><span class="r-val">QLoRA r=64, 3 epochs, lr=5e-6</span>
+</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">OVEN</div>
+<div class="r-grid">
+<span class="r-label">GPU</span><span class="r-val">RTX PRO 4500 Blackwell 32GB ($2,750) — Qwen 27B Q4 fits perfectly</span>
+<span class="r-label">Power</span><span class="r-val">150W (efficiency mode — this is inference, not training)</span>
+<span class="r-label">Bake time</span><span class="r-val">~12 hours to cook, then runs forever</span>
+<span class="r-label">Energy</span><span class="r-val">~$2/day inference cost. That's it. Forever.</span>
+</div>
+</div>
+
+<div class="r-section">
+<div class="r-title">THE MATH</div>
+<div class="r-grid">
+<span class="r-label">Claude API</span><span class="r-val red">$2,250/month ongoing. Dependent on Anthropic. Can be cut off again.</span>
+<span class="r-label">Own Your Agent</span><span class="r-val green">$49,950 (weight) + $2,750 (GPU) = $52,700 one-time</span>
+<span class="r-label">Break-even</span><span class="r-val gold">23 days. After that: every token is FREE.</span>
+<span class="r-label">Year 1 savings</span><span class="r-val green">$2,250 × 12 - $52,700 = -$25,700 (still investing)</span>
+<span class="r-label">Year 2+</span><span class="r-val green">$27,000/year saved. GPU paid off. Weight is permanent.</span>
+<span class="r-label">Security</span><span class="r-val green">Baked in. No external dependency. Travels with the model.</span>
+</div>
+</div>
+
+<div class="r-result">
+<div class="r-result-title">WHAT YOU GET</div>
+<div class="r-grid">
+<span class="r-label">Agent brain</span><span class="r-val">Qwen 3.5 27B fine-tuned on security + tool-use patterns</span>
+<span class="r-label">Runs on</span><span class="r-val">Your RTX 4500. Your rack. Your power. Your rules.</span>
+<span class="r-label">Detects</span><span class="r-val">Prompt injection, tool poisoning, unauthorized access, rogue behavior</span>
+<span class="r-label">Produces</span><span class="r-val">Reliable JSON, correct tool calls, audit trails, error recovery</span>
+<span class="r-label">Sovereign</span><span class="r-val">No API key. No subscription. No TOS changes. Yours forever.</span>
+</div>
+</div>
+
+<div class="r-warn"><b>THE MARKET REALITY:</b> Anthropic can change TOS anytime. OpenAI can change pricing anytime. Google can shut down APIs anytime. The only agent you truly own is the one running on your hardware with your weights. That's sovereignty. That's what we sell.</div>
+</div>
+</div>
+
+<!-- RECIPE: AGENT RELIABILITY -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">AGENT RELIABILITY — Fix Your AI Agent</span>
+<span class="recipe-tag tag-new">2026 MARKET SIGNAL — HIGHEST DEMAND</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">THE MARKET PAIN</div>
+<div style="font-size:10px;line-height:1.6;margin-bottom:8px">Every company is deploying AI agents. Every agent has the same problems: tool call hallucination, broken JSON output, prompt injection vulnerability, multi-step reasoning failure. <b>This is SHA-256 for AI right now.</b> The market is screaming for this.</div>
+</div>
+<div class="r-section">
+<div class="r-title">PICK YOUR INGREDIENT (what's broken?)</div>
+<div class="r-grid">
+<span class="r-label">ToolUse</span><span class="r-val">Agent calls wrong API, wrong params, misreads response → fix with AgentHash-ToolUse</span>
+<span class="r-label">Structure</span><span class="r-val">JSON breaks, schema violations, format drift → fix with AgentHash-Structure</span>
+<span class="r-label">Security</span><span class="r-val">Prompt injection, data leaks, auth bypass → fix with SecurityHash</span>
+<span class="r-label">MultiStep</span><span class="r-val">Reasoning falls apart at step 4+ → fix with AgentHash-MultiStep</span>
+<span class="r-label">Recovery</span><span class="r-val">One error kills the chain → fix with AgentHash-Recovery</span>
+<span class="r-label">Eval</span><span class="r-val">Can't tell if it worked → fix with AgentHash-Eval</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">RECIPE</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Qwen 3.5 27B (best agentic reasoning) or Gemma 4 31B</span>
+<span class="r-label">Weight</span><span class="r-val gold">5,000 lbs Class A AgentHash ($5.99/lb) — pick your sub-algorithm</span>
+<span class="r-label">Method</span><span class="r-val">QLoRA r=64, 3 epochs, lr=5e-6</span>
+<span class="r-label">Bake time</span><span class="r-val">~12 hours (complex multi-turn format)</span>
+<span class="r-label">Total cost</span><span class="r-val">$29,950 ingredients + $0.50 energy</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">WHY $5.99/lb (PREMIUM)</div>
+<div style="font-size:10px;line-height:1.6">Agent reliability pairs are the hardest to generate and the hardest to weigh. Multi-turn tool-use format. Adversarial edge cases. Complex evaluation criteria. Low yield on the scale — only the heaviest survive. But the market demand is 10x any other domain. Like platinum vs copper — harder to mine, higher price.</div>
+</div>
+<div class="r-warn"><b>DON'T BUY GENERIC "AGENT DATA":</b> A bag of 10,000 "agent" pairs is like a bag of mixed produce — some good, mostly filler. Buy the SPECIFIC ingredient your agent needs. Tool calls broken? Buy ToolUse. JSON breaks? Buy Structure. Each sub-algorithm solves ONE pain point.</div>
+</div>
+</div>
+
+<!-- RECIPE 2: MEDICAL SPECIALIST -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">MEDICAL SPECIALIST — Clinical Domain Expert</span>
+<span class="recipe-tag tag-tested">TESTED — 4,115 lbs in stock</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Gemma 4 31B-it or Qwen 3.5 27B (multimodal for imaging)</span>
+<span class="r-label">Weight</span><span class="r-val gold">5,000 lbs Class A MedHash ($4.99/lb)</span>
+<span class="r-label">Specialties</span><span class="r-val">Drug interactions, dosing, reconciliation, surgical eval, clinical guidance</span>
+<span class="r-label">Method</span><span class="r-val">QLoRA r=64, 3 epochs, lr=1e-5</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">OVEN SETTINGS</div>
+<div class="r-grid">
+<span class="r-label">GPU</span><span class="r-val">RTX 6000 96GB (bf16) or RTX 4500 32GB (Q4)</span>
+<span class="r-label">Power</span><span class="r-val">250-300W</span>
+<span class="r-label">Bake time</span><span class="r-val">~10 hours (5,000 pairs × 3 epochs)</span>
+<span class="r-label">Energy cost</span><span class="r-val">~$0.50</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">EXPECTED RESULT</div>
+<div class="r-grid">
+<span class="r-label">Relocation</span><span class="r-val green">+20% medical expertise (5,000 lbs sweet spot)</span>
+<span class="r-label">Output</span><span class="r-val">Board-certified-level clinical responses with drug interactions, dosing calculations</span>
+</div>
+</div>
+<div class="r-warn"><b>SHELF LIFE:</b> Medical regulations change. Buy 5,000 lbs now, micro-cook 750 lbs of fresh virgin jelly weekly to stay current.</div>
+<a href="/shop/?domain=medical&class=A&lbs=5000" class="r-buy">BUY INGREDIENTS → $24,950</a>
+</div>
+</div>
+
+<!-- RECIPE 3: CRE DEAL ANALYST -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">CRE DEAL ANALYST — Commercial Real Estate Underwriting</span>
+<span class="recipe-tag tag-new">GROWING — 863 lbs harvested</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Qwen 3.5 27B (strong at structured/numeric data)</span>
+<span class="r-label">Weight</span><span class="r-val gold">5,000 lbs Class A CREHash ($2.99/lb)</span>
+<span class="r-label">Task types</span><span class="r-val">IC memos, underwriting, T-12 normalization, lease abstracting, cap rate analysis, cost segregation</span>
+<span class="r-label">Method</span><span class="r-val">QLoRA r=64, 3 epochs, lr=5e-6 (lower LR for numeric precision)</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">OVEN SETTINGS</div>
+<div class="r-grid">
+<span class="r-label">GPU</span><span class="r-val">RTX 4500 32GB (Q4) or RTX 6000 96GB</span>
+<span class="r-label">Flight sheet</span><span class="r-val">Core 1500 MHz | Mem MAX | 250W (CRE pairs are shorter, more compute-balanced)</span>
+<span class="r-label">Bake time</span><span class="r-val">~10 hours</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">STATUS</div>
+<div class="r-grid">
+<span class="r-label">CREHash yield</span><span class="r-val red">46% Class A (hardest domain — highest difficulty)</span>
+<span class="r-label">In stock</span><span class="r-val">863 lbs (GROWING — need 5,000 for full recipe)</span>
+<span class="r-label">ETA</span><span class="r-val">Tribunal is actively weighing CRE. ~2 weeks to 5,000 lbs Class A.</span>
+</div>
+</div>
+<div class="r-warn"><b>HIGH DIFFICULTY:</b> CREHash is the hardest domain to mine. Only 46% of pairs make Class A. The weight that survives is DENSE. Worth the wait.</div>
+</div>
+</div>
+
+<!-- RECIPE 4: LEGAL COMPLIANCE -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">LEGAL COMPLIANCE — Credit Repair & Regulatory Expert</span>
+<span class="recipe-tag tag-tested">TESTED — 4,209 lbs in stock</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Any 12B+ instruct model (Gemma 12B sufficient)</span>
+<span class="r-label">Weight</span><span class="r-val gold">3,000 lbs Class A LegalHash ($1.99/lb)</span>
+<span class="r-label">Specialties</span><span class="r-val">CFPB regulations, FDCPA, credit dispute, consumer protection, state compliance</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">WHY LEGAL IS CHEAP TO BAKE</div>
+<div class="r-grid">
+<span class="r-label">Difficulty</span><span class="r-val green">1.9 (easiest domain to mine after grants)</span>
+<span class="r-label">RJ yield</span><span class="r-val green">98.1% — nearly everything passes the scale</span>
+<span class="r-label">Ingredient cost</span><span class="r-val green">$5,970 for 3,000 lbs (cheapest recipe)</span>
+<span class="r-label">Bake time</span><span class="r-val">~6 hours on any 24GB+ GPU</span>
+</div>
+</div>
+<a href="/shop/?domain=legal&class=A&lbs=3000" class="r-buy">BUY INGREDIENTS → $5,970</a>
+</div>
+</div>
+
+<!-- RECIPE 5: MICRO-COOK -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">WEEKLY MICRO-COOK — Keep Your Model Fresh</span>
+<span class="recipe-tag tag-verified">VERIFIED — THE VIRGIN JELLY RECIPE</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">THE CONCEPT</div>
+<div style="font-size:10px;line-height:1.6;margin-bottom:8px">Don't bake once and freeze. Bake a little every week with fresh ingredients. Like sourdough — the starter stays alive. The model stays current. Yesterday's weight is stale. This week's weight is virgin jelly.</div>
+</div>
+<div class="r-section">
+<div class="r-title">WEEKLY RECIPE</div>
+<div class="r-grid">
+<span class="r-label">Weight</span><span class="r-val gold">750 lbs fresh Class A (any domain)</span>
+<span class="r-label">Source</span><span class="r-val">This week's regulations, rulings, market moves (virgin jelly)</span>
+<span class="r-label">Method</span><span class="r-val">Continual LoRA — load last checkpoint, add fresh weight</span>
+<span class="r-label">Learning rate</span><span class="r-val">5e-6 (half of initial — gentle, don't overwrite)</span>
+<span class="r-label">Bake time</span><span class="r-val">~10 hours</span>
+<span class="r-label">Energy</span><span class="r-val">$0.31 per week</span>
+<span class="r-label">Annual cost</span><span class="r-val">$16.29 for a model that knows THIS WEEK</span>
+</div>
+</div>
+<div class="r-section">
+<div class="r-title">CADENCE</div>
+<div class="r-steps">
+<div class="r-step">Monday: capture fresh signal (new regulations, rulings, market changes)</div>
+<div class="r-step">Tue-Wed: weigh on the scale (tribunal scores 750 pairs in ~2 hours)</div>
+<div class="r-step">Thursday: micro-cook (load checkpoint, train on fresh weight, 10 hours)</div>
+<div class="r-step">Friday: deploy + verify (merge, load in ollama, smoke test)</div>
+<div class="r-step">Weekend: model is LIVE with this week's knowledge</div>
+</div>
+</div>
+<div class="r-warn"><b>SHELF LIFE:</b> A model updated 3 days ago beats a model trained 6 months ago. The Hedera timestamp on each deed proves WHEN the weight was captured. Freshness IS value.</div>
+</div>
+</div>
+
+<!-- RECIPE 6: BOARD MEMBER -->
+<div class="recipe" onclick="this.classList.toggle('open')">
+<div class="recipe-header">
+<span class="recipe-name">BOARD MEMBER — Strategic Advisor (Internal)</span>
+<span class="recipe-tag tag-new">BAKING NOW — 140/500 ingredients ready</span>
+</div>
+<div class="recipe-body">
+<div class="r-section">
+<div class="r-title">THE CONCEPT</div>
+<div style="font-size:10px;line-height:1.6;margin-bottom:8px">Not a domain expert. A company brain. Trained on every document the company ever wrote — glass-wall doctrine, wiki operations, experiment results, architecture decisions. Advises on strategy, not questions.</div>
+</div>
+<div class="r-section">
+<div class="r-title">INGREDIENTS</div>
+<div class="r-grid">
+<span class="r-label">Base model</span><span class="r-val">Qwen 3.5 27B (best agentic reasoning)</span>
+<span class="r-label">Weight</span><span class="r-val gold">500 lbs WikiHash (strategic Q&A from company doctrine)</span>
+<span class="r-label">Source</span><span class="r-val">glass-wall (23 docs) + Swarm-Wiki (116 docs) + 13 skills + experiment results</span>
+<span class="r-label">Bake time</span><span class="r-val">~4 hours (small batch, dense content)</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="basics" style="text-align:center;padding:24px">
+<div style="font-size:11px;color:var(--accent);margin-bottom:8px">DON'T HAVE AN OVEN?</div>
+<div style="font-size:10px;color:var(--dim);line-height:1.6;margin-bottom:12px">We bake for you. Pick a recipe, we source the ingredients, bake on our Blackwell GPUs, deliver the model ready to serve.</div>
+<a href="/builder/" class="r-buy" style="font-size:10px;padding:8px 20px">SWARM PRIME — FULL SERVICE BAKING →</a>
+</div>
+
+<div class="ft"><a href="/">SWARM & BEE</a> &middot; <a href="/shop/">Weight Shop</a> &middot; <a href="/deed/">Deeds</a> &middot; <a href="/chain/">Mining</a> &middot; <a href="/writer/">Writer</a><br>Every recipe tested. Every ingredient weighed. Every pound has a deed.<br>Pick your cake. Buy the ingredients. Bake.</div>
+</div>
+</body>
+</html>

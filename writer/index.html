@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Master Writer — AI grant and business expert. Fine-tuned Gemma 4 31B on 35,957 Royal Jelly pairs. Ask any question live.">
+<meta property="og:title" content="Master Writer — Live AI Grant Expert | Swarm & Bee">
+<meta property="og:description" content="Fine-tuned Gemma 4 31B. 37 hours cooked. $1.71 in electricity. Ask anything about grants, nonprofits, business formation.">
+<title>Master Writer — Live | Swarm & Bee</title>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--green:#22c55e;--red:#ef4444;--blue:#4a9eff;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh}
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100}
+.nav-logo{font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:12px;font-size:9px}
+.nav-links a{color:var(--dim);text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.main{max-width:900px;margin:0 auto;padding:64px 20px 40px}
+
+.hero{text-align:center;padding:30px 0 20px;animation:fadeIn 0.6s}
+.hero-badge{display:inline-block;font-size:9px;color:var(--accent);border:1px solid rgba(212,160,23,0.3);padding:4px 12px;letter-spacing:3px;margin-bottom:12px}
+.hero h1{font-size:24px;color:var(--accent);letter-spacing:5px;font-weight:300;margin-bottom:6px}
+.hero .sub{font-size:10px;color:var(--dim);line-height:1.6}
+
+.stats{display:flex;justify-content:center;gap:24px;margin:16px 0;font-size:10px}
+.stats .s{text-align:center}
+.stats .v{color:var(--accent);font-size:14px;font-weight:700;display:block}
+.stats .l{color:var(--dim);letter-spacing:1px}
+
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;justify-content:center}
+.quick a{font-size:9px;color:var(--accent);border:1px solid var(--border);padding:5px 11px;text-decoration:none;cursor:pointer;transition:all 0.2s}
+.quick a:hover{border-color:var(--accent);background:rgba(212,160,23,0.1)}
+
+.chat{background:var(--card);border:1px solid var(--border);margin:16px 0;display:flex;flex-direction:column;height:calc(100vh - 280px);min-height:400px}
+.chat-header{background:rgba(20,20,32,0.8);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-header-left{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.chat-title{font-size:9px;color:var(--dim);letter-spacing:2px;margin-left:8px}
+.model-tag{font-size:8px;color:var(--green);border:1px solid rgba(34,197,94,0.3);padding:2px 8px}
+
+.messages{flex:1;overflow-y:auto;padding:16px;font-size:12px;line-height:1.8}
+.msg{margin-bottom:16px;animation:fadeIn 0.3s}
+.msg-user{padding:10px 14px;background:rgba(74,158,255,0.08);border-left:2px solid var(--blue)}
+.msg-user .role{color:var(--blue);font-size:9px;letter-spacing:2px;margin-bottom:4px}
+.msg-ai{padding:10px 14px}
+.msg-ai .role{color:var(--accent);font-size:9px;letter-spacing:2px;margin-bottom:4px}
+.msg-ai .content{white-space:pre-wrap;word-break:break-word}
+.msg-meta{font-size:9px;color:var(--dim);margin-top:6px}
+.thinking{color:var(--dim);animation:pulse 1.5s infinite}
+
+.input-area{border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:8px;flex-shrink:0;align-items:flex-end}
+.input-box{flex:1;background:rgba(20,20,32,0.5);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:10px 12px;outline:none;resize:none;min-height:42px;max-height:120px;line-height:1.5}
+.input-box:focus{border-color:rgba(212,160,23,0.4)}
+.send-btn{background:rgba(212,160,23,0.15);border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:10px;padding:10px 16px;cursor:pointer;flex-shrink:0;height:42px}
+.send-btn:hover{background:rgba(212,160,23,0.3)}
+.send-btn:disabled{opacity:0.3;cursor:not-allowed}
+
+.footer{text-align:center;padding:16px 0;font-size:8px;color:var(--dim);line-height:1.8}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){.stats{gap:12px}.chat{height:calc(100vh - 320px)}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="nav">
+    <a href="/" class="nav-logo"><span class="live-dot"></span>SWARM & BEE</a>
+    <div class="nav-links">
+        <a href="/about/">About</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/chain/">Arena</a>
+        <a href="/shop/">Shop</a>
+        <a href="/grant/">Grant</a>
+        <a href="/geo/">GEO</a>
+        <a href="/status/">Status</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="hero">
+        <div class="hero-badge">GEMMA 4 31B &middot; 35,957 ROYAL JELLY PAIRS &middot; LIVE</div>
+        <h1>MASTER WRITER</h1>
+        <div class="sub">Grants &middot; Business Formation &middot; 501(c)(3) &middot; SBIR/STTR &middot; Federal Funding &middot; Nonprofit Strategy</div>
+    </div>
+
+    <div class="stats">
+        <div class="s"><span class="v">31B</span><span class="l">PARAMS</span></div>
+        <div class="s"><span class="v">35,957</span><span class="l">RJ PAIRS</span></div>
+        <div class="s"><span class="v">37h</span><span class="l">COOKED</span></div>
+        <div class="s"><span class="v">$1.71</span><span class="l">ENERGY</span></div>
+        <div class="s"><span class="v" id="s-deeds">20K+</span><span class="l">DEEDS</span></div>
+    </div>
+
+    <div class="quick">
+        <a onclick="send('Walk me through forming a 501(c)(3) in Florida for a community health nonprofit')">501(c)(3) Florida</a>
+        <a onclick="send('What are the top reasons SBIR Phase I proposals get rejected?')">SBIR rejections</a>
+        <a onclick="send('Write a budget justification for a $250K USDA Rural Development grant')">USDA budget</a>
+        <a onclick="send('Compare fiscal sponsorship vs forming a new nonprofit for a first-time applicant')">fiscal sponsor</a>
+        <a onclick="send('Draft a logic model for workforce development targeting formerly incarcerated individuals')">logic model</a>
+        <a onclick="send('What indirect cost rate should a small nonprofit use for federal grants?')">indirect costs</a>
+        <a onclick="send('How do I register on SAM.gov for an LLC applying for DOE grants?')">SAM.gov setup</a>
+        <a onclick="send('Write a project narrative for an NSF SBIR Phase I in AI/ML')">NSF narrative</a>
+    </div>
+
+    <div class="chat">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <div class="dot" style="background:var(--red)"></div>
+                <div class="dot" style="background:var(--accent)"></div>
+                <div class="dot" style="background:var(--green)"></div>
+                <span class="chat-title">MASTER WRITER &mdash; LIVE INFERENCE</span>
+            </div>
+            <span class="model-tag" id="status-tag">READY</span>
+        </div>
+        <div class="messages" id="messages">
+            <div class="msg msg-ai">
+                <div class="role">MASTER WRITER</div>
+                <div class="content">Fine-tuned Gemma 4 31B on 35,957 Royal Jelly pairs. Dual-judge scored. Blockchain anchored. Slow cooked on Blackwell at 300W for 37 hours.
+
+Ask me anything about grants, nonprofit formation, SBIR/STTR proposals, federal funding strategy, business formation, or budget justification.
+
+Every answer draws on domain expertise distilled from thousands of expert-level training pairs.</div>
+            </div>
+        </div>
+        <div class="input-area">
+            <textarea class="input-box" id="input" placeholder="Ask the Master Writer..." rows="1"></textarea>
+            <button class="send-btn" id="sendBtn" onclick="send()">SEND</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="/">SWARM & BEE</a> &middot; <a href="/deed/">Deeds</a> &middot; <a href="/shop/">Shop</a> &middot; <a href="/chain/">Arena</a> &middot; <a href="/grant/">Proof of Location</a><br>
+        Cooked on RTX PRO 6000 Blackwell &middot; Scored by dual-scale tribunal &middot; Anchored to Hedera<br>
+        Validate the Validator. Prove the Location.
+    </div>
+</div>
+
+<script>
+const msgs=document.getElementById('messages');
+const inp=document.getElementById('input');
+const btn=document.getElementById('sendBtn');
+const tag=document.getElementById('status-tag');
+let generating=false;
+
+function addMsg(role,content,meta){
+    const d=document.createElement('div');
+    d.className='msg '+(role==='user'?'msg-user':'msg-ai');
+    d.innerHTML=`<div class="role">${role==='user'?'YOU':'MASTER WRITER'}</div><div class="content">${content}</div>${meta?'<div class="msg-meta">'+meta+'</div>':''}`;
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+    return d;
+}
+
+async function send(text){
+    if(generating)return;
+    const q=text||inp.value.trim();
+    if(!q)return;
+    inp.value='';
+    inp.style.height='42px';
+
+    addMsg('user',q);
+    const aiMsg=addMsg('ai','<span class="thinking">Thinking...</span>');
+    generating=true;
+    btn.disabled=true;
+    tag.textContent='GENERATING...';
+    tag.style.color='var(--accent)';
+
+    try{
+        const start=Date.now();
+        const r=await fetch('/writer/api/generate',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                model:'masterwriter:31b',
+                prompt:q,
+                stream:true,
+                options:{temperature:0.3,num_predict:-1}
+            })
+        });
+        const reader=r.body.getReader();
+        const decoder=new TextDecoder();
+        let full='';
+        let tokens=0;
+        const contentEl=aiMsg.querySelector('.content');
+        contentEl.textContent='';
+
+        while(true){
+            const{done,value}=await reader.read();
+            if(done)break;
+            const chunk=decoder.decode(value,{stream:true});
+            const lines=chunk.split('\n').filter(l=>l.trim());
+            for(const line of lines){
+                try{
+                    const d=JSON.parse(line);
+                    if(d.response){
+                        full+=d.response;
+                        // Strip thinking tokens for display
+                        let display=full.replace(/<\|turn>thought[\s\S]*?(?=<\|turn>model|$)/g,'');
+                        display=display.replace(/<\|turn>\w*\n?/g,'').trim();
+                        contentEl.textContent=display||full;
+                        msgs.scrollTop=msgs.scrollHeight;
+                    }
+                    if(d.done){
+                        tokens=d.eval_count||0;
+                    }
+                }catch(pe){}
+            }
+        }
+        const elapsed=((Date.now()-start)/1000).toFixed(1);
+        const tps=tokens>0?(tokens/parseFloat(elapsed)).toFixed(1):'?';
+        // Final clean
+        let display=full.replace(/<\|turn>thought[\s\S]*?(?=<\|turn>model|$)/g,'');
+        display=display.replace(/<\|turn>\w*\n?/g,'').trim();
+        contentEl.textContent=display||full;
+        aiMsg.innerHTML+=`<div class="msg-meta">${tokens} tokens &middot; ${elapsed}s &middot; ${tps} tok/s &middot; masterwriter:31b (bf16) on RTX PRO 6000 Blackwell</div>`;
+    }catch(e){
+        aiMsg.querySelector('.content').innerHTML=`<span style="color:var(--red)">Connection error: ${e.message}</span>`;
+    }
+    generating=false;
+    btn.disabled=false;
+    tag.textContent='READY';
+    tag.style.color='var(--green)';
+    msgs.scrollTop=msgs.scrollHeight;
+}
+
+inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+});
+inp.addEventListener('input',()=>{
+    inp.style.height='42px';
+    inp.style.height=Math.min(inp.scrollHeight,120)+'px';
+});
+
+// Update deed count
+fetch('/deed/api/stats').then(r=>r.json()).then(d=>{
+    document.getElementById('s-deeds').textContent=d.total.toLocaleString();
+}).catch(()=>{});
+</script>
+</body>
+</html>

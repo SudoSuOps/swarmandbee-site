@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluation Methodology — Swarm & Bee | Proof of Location for AI Training Data</title>
+<meta name="description" content="Every score is tested. Position bias, calibration, per-dimension CoT — 600+ pair studies with published results. See the science behind Royal Jelly scoring.">
+<meta property="og:title" content="Evaluation Methodology — Swarm & Bee">
+<meta property="og:description" content="Three judges. Five dimensions. Every improvement tested against ground truth before it touches production.">
+<meta property="og:image" content="https://swarmandbee.ai/cards/og-eval.png">
+<meta property="og:url" content="https://swarmandbee.ai/eval/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swarmandbee.ai/eval/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evaluation Methodology","url":"https://swarmandbee.ai/eval/","description":"Scientific methodology behind Swarm & Bee's dual-scale scoring tribunal. Published experiments, dimension analysis, and quality protocols."}</script>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--muted:#7a7a90;--dim:#505068;--accent:#d4a017;--accent-dim:#8a6a10;--green:#22c55e;--blue:#4a9eff;--red:#ef4444;--serif:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono','SF Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:100}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:16px;font-family:var(--mono);font-size:10px}
+.nav-links a{color:var(--dim);text-decoration:none;letter-spacing:1px}.nav-links a:hover{color:var(--accent)}
+.nav-links a.active{color:var(--accent)}
+.nav-links a.cta{color:#04040a;background:var(--accent);padding:5px 14px;font-weight:700}
+
+.hero{padding:140px 0 40px;text-align:center;position:relative;background:linear-gradient(180deg,rgba(212,160,23,0.03) 0%,transparent 60%),var(--bg)}
+.hero-label{font-family:var(--mono);font-size:9px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.15;max-width:800px;margin:0 auto 20px;letter-spacing:1px}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero-sub{font-family:var(--serif);font-size:18px;color:var(--muted);font-style:italic;max-width:600px;margin:0 auto}
+
+.stats-bar{max-width:720px;margin:40px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.stat{background:var(--card);padding:20px 16px;text-align:center}
+.stat-val{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.stat-label{font-family:var(--mono);font-size:8px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-top:6px}
+
+article{max-width:720px;margin:0 auto;padding:0 24px}
+.section{padding:60px 0;position:relative}
+.section+.section{border-top:1px solid var(--border)}
+.section-marker{font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-marker::before{content:'';width:24px;height:1px;background:var(--accent)}
+.section h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:400;line-height:1.2;margin-bottom:24px;letter-spacing:0.5px}
+.section h2 em{font-style:italic;color:var(--accent);font-weight:500}
+.prose{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--muted);margin-bottom:20px}
+.prose strong{color:var(--text);font-weight:600}
+
+.pull-quote{margin:40px -40px;padding:32px 40px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(212,160,23,0.04),transparent);font-family:var(--serif);font-size:24px;font-style:italic;font-weight:300;line-height:1.5;color:var(--text);letter-spacing:0.3px}
+.pull-quote cite{display:block;font-family:var(--mono);font-size:10px;font-style:normal;color:var(--accent-dim);letter-spacing:2px;margin-top:12px}
+
+.data-callout{background:var(--card);border:1px solid var(--border);padding:20px 24px;margin:24px 0;font-family:var(--mono);font-size:12px;line-height:1.8}
+.data-callout .label{font-size:8px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.data-callout .row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--border)}
+.data-callout .row:last-child{border:none}
+.data-callout .key{color:var(--dim);min-width:140px;font-size:11px}
+.data-callout .val{color:var(--text);font-weight:600;min-width:48px;text-align:right}
+.data-callout .val.gold{color:var(--accent)}
+.data-callout .val.green{color:var(--green)}
+.data-callout .val.weak{color:var(--muted)}
+
+.dim-bar{flex:1;height:6px;background:var(--border);position:relative;max-width:300px}
+.dim-bar-fill{height:100%;background:var(--accent);transition:width 0.6s ease}
+.dim-bar-fill.weak{background:var(--muted)}
+.dim-note{font-size:9px;color:var(--dim);min-width:60px;text-align:right}
+
+.exp-card{background:var(--card);border:1px solid var(--border);margin:20px 0;overflow:hidden}
+.exp-header{padding:24px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start}
+.exp-header:hover{background:rgba(212,160,23,0.02)}
+.exp-id{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.exp-question{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.3;margin-bottom:10px;letter-spacing:0.3px}
+.exp-result{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.6}
+.exp-result strong{color:var(--text)}
+.exp-badge{font-family:var(--mono);font-size:9px;letter-spacing:2px;padding:4px 12px;white-space:nowrap;flex-shrink:0;margin-left:20px}
+.badge-clear{color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.badge-hold{color:var(--accent);border:1px solid rgba(212,160,23,0.3)}
+.badge-negative{color:var(--muted);border:1px solid var(--border)}
+.exp-toggle{font-family:var(--mono);font-size:10px;color:var(--accent-dim);letter-spacing:1px;margin-top:10px;display:inline-block}
+.exp-detail{display:none;padding:0 24px 24px;border-top:1px solid var(--border)}
+.exp-detail.open{display:block}
+.exp-detail table{width:100%;font-family:var(--mono);font-size:11px;border-collapse:collapse;margin:12px 0}
+.exp-detail th{text-align:left;color:var(--dim);font-weight:400;padding:6px 0;border-bottom:1px solid var(--border);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.exp-detail td{padding:6px 0;border-bottom:1px solid var(--border);color:var(--text)}
+.exp-detail td.muted{color:var(--muted)}
+.exp-detail td.green{color:var(--green)}
+.exp-detail td.accent{color:var(--accent)}
+.exp-detail .ref{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:12px}
+.exp-detail .ref a{color:var(--accent-dim);text-decoration:none}
+.exp-detail .ref a:hover{color:var(--accent)}
+
+.process-flow{margin:32px 0}
+.flow-step{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.flow-step:last-child{border:none}
+.flow-num{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:28px;padding-top:2px}
+.flow-title{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.flow-desc{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.6}
+
+.cta-footer{text-align:center;padding:80px 24px 40px}
+.cta-footer h3{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:12px}
+.cta-footer p{font-family:var(--serif);font-size:16px;color:var(--muted);margin-bottom:32px;font-style:italic}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:12px 24px;text-decoration:none;color:var(--text);border:1px solid var(--border);transition:all 0.2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#04040a;border-color:var(--accent);font-weight:700}
+.btn-primary:hover{background:#e8b020;color:#04040a}
+
+.bottom-bar{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;padding:24px;border-top:1px solid var(--border);letter-spacing:1px}
+
+@media(max-width:640px){
+.nav-links{gap:8px;font-size:9px}
+.stats-bar{grid-template-columns:repeat(2,1fr)}
+.pull-quote{margin:24px 0;padding:20px 24px;font-size:20px}
+.exp-header{flex-direction:column}.exp-badge{margin:10px 0 0}
+.dim-bar{display:none}
+.cta-row{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="nav-logo">SWARM & BEE</a>
+    <div class="nav-links">
+        <a href="/geo/">GEO</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/eval/" class="active">Eval</a>
+        <a href="/status/">Status</a>
+        <a href="/shop/" class="cta">Shop</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-label">Evaluation Methodology</div>
+    <h1>We don't just score.<br>We <em>prove</em> the score.</h1>
+    <p class="hero-sub">Three judges. Five dimensions. Every improvement tested against ground truth before it touches production.</p>
+
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-val" id="stat-deeds">11,952</div>
+            <div class="stat-label">Deeds Scored</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val">99%</div>
+            <div class="stat-label">Scale Agreement</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val">5</div>
+            <div class="stat-label">Dimensions</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val">3</div>
+            <div class="stat-label">Independent Scales</div>
+        </div>
+    </div>
+</div>
+
+<article>
+
+<!-- 01 — THE THESIS -->
+<div class="section">
+    <div class="section-marker">01 &mdash; The Thesis</div>
+    <h2>An appraisal tells you the price.<br>An inspection tells you <em>why.</em></h2>
+
+    <div class="pull-quote">
+        A single score is an appraisal. Five dimension scores are an inspection report.
+        <cite>The Glass Wall Doctrine</cite>
+    </div>
+
+    <p class="prose">Most AI data vendors hand you a number. Ours comes with a property inspection. Every pair is scored independently by two judges on five dimensions &mdash; accuracy, completeness, specificity, structure, domain expertise. The deed doesn't just say <strong>"0.87 Royal Jelly."</strong> It proves why.</p>
+
+    <p class="prose">In commercial real estate, an appraisal tells the buyer what a property is worth. An inspection report tells them what's behind the walls &mdash; the foundation, the wiring, the roof. The buyer makes a better decision because they see the <em>coordinates</em>, not just the price.</p>
+
+    <p class="prose">Our deeds work the same way. Each one carries <strong>10 data points</strong> &mdash; five dimension scores from each of two independent judge architectures. The buyer sees exactly where quality is strong and where it could improve.</p>
+
+    <div class="data-callout">
+        <div class="label">The Five Coordinates &mdash; Corpus Baseline (n=500 Royal Jelly pairs)</div>
+        <div class="row">
+            <span class="key">structure</span>
+            <span class="val gold">0.968</span>
+            <div class="dim-bar"><div class="dim-bar-fill" style="width:96.8%"></div></div>
+            <span class="dim-note">strongest</span>
+        </div>
+        <div class="row">
+            <span class="key">domain_expertise</span>
+            <span class="val">0.940</span>
+            <div class="dim-bar"><div class="dim-bar-fill" style="width:94.0%"></div></div>
+            <span class="dim-note"></span>
+        </div>
+        <div class="row">
+            <span class="key">accuracy</span>
+            <span class="val">0.930</span>
+            <div class="dim-bar"><div class="dim-bar-fill" style="width:93.0%"></div></div>
+            <span class="dim-note"></span>
+        </div>
+        <div class="row">
+            <span class="key">completeness</span>
+            <span class="val">0.899</span>
+            <div class="dim-bar"><div class="dim-bar-fill" style="width:89.9%"></div></div>
+            <span class="dim-note"></span>
+        </div>
+        <div class="row">
+            <span class="key">specificity</span>
+            <span class="val weak">0.849</span>
+            <div class="dim-bar"><div class="dim-bar-fill weak" style="width:84.9%"></div></div>
+            <span class="dim-note">weakest</span>
+        </div>
+    </div>
+
+    <p class="prose">Specificity is the gap. Responses score high on accuracy, structure, and expertise &mdash; but tend toward generic advice when they should give <strong>concrete numbers, named entities, and actionable steps</strong>. We know exactly what to fix. That's the point of the inspection.</p>
+</div>
+
+<!-- 02 — THE EXPERIMENTS -->
+<div class="section">
+    <div class="section-marker">02 &mdash; Tested, Not Assumed</div>
+    <h2>Every change is tested against <em>ground truth</em></h2>
+
+    <p class="prose">No improvement to our scoring methodology ships without a measured delta. We pull evaluation sets from our 11,000+ Royal Jelly deeds, run controlled experiments, and publish every result &mdash; including the ones that failed.</p>
+
+    <!-- EXP-001 -->
+    <div class="exp-card">
+        <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+                <div class="exp-id">EXP-001 &middot; Position Bias</div>
+                <div class="exp-question">Do scores change depending on content order?</div>
+                <div class="exp-result">600 pairs tested. Delta: <strong>+0.0064</strong>. Below significance threshold. Our judges are <strong>position-neutral</strong>.</div>
+                <span class="exp-toggle">View methodology &darr;</span>
+            </div>
+            <span class="exp-badge badge-clear">NO BIAS</span>
+        </div>
+        <div class="exp-detail">
+            <p class="prose" style="font-size:14px;margin-top:16px">The MT-Bench paper (2023) found that LLM judges score differently depending on whether content appears first or second. We tested this on our tribunal by scoring 600 Royal Jelly pairs in both orders.</p>
+            <table>
+                <tr><th>Metric</th><th>Normal Order</th><th>Swapped Order</th><th>Delta</th></tr>
+                <tr><td>Mean score</td><td>0.9319</td><td>0.9383</td><td class="muted">+0.0064</td></tr>
+                <tr><td>Swapped higher</td><td colspan="2">40.8% of pairs</td><td class="muted">direction bias</td></tr>
+                <tr><td>Normal higher</td><td colspan="2">7.8% of pairs</td><td class="muted">mild asymmetry</td></tr>
+            </table>
+            <table>
+                <tr><th>Domain</th><th>Delta</th><th>n</th><th>Finding</th></tr>
+                <tr><td>grants</td><td class="muted">+0.0042</td><td>286</td><td class="muted">negligible</td></tr>
+                <tr><td>medical</td><td class="muted">+0.0113</td><td>179</td><td class="muted">mild</td></tr>
+                <tr><td>legal</td><td class="green">-0.0009</td><td>35</td><td class="green">zero bias</td></tr>
+            </table>
+            <p class="prose" style="font-size:14px"><strong>Gate:</strong> Bias magnitude 0.0064 is below the 0.01 significance threshold. No action needed. 100-pair pilot overstated the effect by 67% &mdash; the 500-pair confirmation corrected it. This is why we always run confirmation studies.</p>
+            <div class="ref">Paper: <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench (2023)</a></div>
+        </div>
+    </div>
+
+    <!-- EXP-002 -->
+    <div class="exp-card">
+        <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+                <div class="exp-id">EXP-002 &middot; Few-Shot Calibration</div>
+                <div class="exp-question">Do scoring examples improve consistency?</div>
+                <div class="exp-result">500 pairs tested. Agreement: <strong>-1.2%</strong>. Exemplars caused self-reference bias in same-domain pairs. Zero-shot prompt is more robust.</div>
+                <span class="exp-toggle">View methodology &darr;</span>
+            </div>
+            <span class="exp-badge badge-negative">NEGATIVE</span>
+        </div>
+        <div class="exp-detail">
+            <p class="prose" style="font-size:14px;margin-top:16px">Auto-CoT research suggests that adding scored examples to the prompt calibrates the judge. We tested 3 tier-spanning exemplars (Royal Jelly, Honey, Propolis) from medical domain deeds.</p>
+            <table>
+                <tr><th>Metric</th><th>Baseline</th><th>Few-Shot</th><th>Delta</th></tr>
+                <tr><td>Mean score</td><td>0.9321</td><td>0.9168</td><td class="muted">-0.0153</td></tr>
+                <tr><td>Agreement rate</td><td>98.0%</td><td>96.8%</td><td class="muted">-1.2%</td></tr>
+                <tr><td>Mean |JA-JB|</td><td>0.0622</td><td>0.0629</td><td class="muted">+0.0007</td></tr>
+            </table>
+            <table>
+                <tr><th>Domain</th><th>Agreement</th><th>Finding</th></tr>
+                <tr><td>grants</td><td class="green">improved</td><td class="muted">Cross-domain calibration helped</td></tr>
+                <tr><td>legal</td><td class="green">improved</td><td class="muted">Biggest improvement: 0.0603 &rarr; 0.0394</td></tr>
+                <tr><td>medical</td><td style="color:var(--red)">worsened</td><td class="muted">Self-reference distortion</td></tr>
+            </table>
+            <p class="prose" style="font-size:14px"><strong>Gate:</strong> Overall agreement worsened. Cross-domain benefit was offset by same-domain self-reference penalty. The zero-shot prompt at 98% agreement is robust and hard to beat. <strong>We publish this because negative results prevent repeating mistakes.</strong></p>
+            <div class="ref">Papers: <a href="https://arxiv.org/abs/2210.03493">Auto-CoT (2022)</a>, <a href="https://arxiv.org/abs/2302.12822">Automate-CoT (2023)</a></div>
+        </div>
+    </div>
+
+    <!-- EXP-003 -->
+    <div class="exp-card">
+        <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+                <div class="exp-id">EXP-003 &middot; Per-Dimension Scoring</div>
+                <div class="exp-question">Does scoring each dimension independently improve agreement?</div>
+                <div class="exp-result">500 pairs tested. Agreement: <strong>+1.0%</strong>. Score spread compressed <strong>21%</strong>. First improvement found. Unlocked the five-coordinate inspection report.</div>
+                <span class="exp-toggle">View methodology &darr;</span>
+            </div>
+            <span class="exp-badge badge-hold">VALIDATING</span>
+        </div>
+        <div class="exp-detail">
+            <p class="prose" style="font-size:14px;margin-top:16px">Instead of one holistic score, the judge evaluates each dimension independently with its own reasoning chain. The final score is the average of five dimension-level assessments.</p>
+            <table>
+                <tr><th>Metric</th><th>Holistic</th><th>Per-Dimension</th><th>Delta</th></tr>
+                <tr><td>Mean score</td><td>0.9320</td><td>0.9154</td><td class="muted">-0.0165</td></tr>
+                <tr><td>Score stdev</td><td>0.0454</td><td>0.0357</td><td class="green">-21% tighter</td></tr>
+                <tr><td>Agreement rate</td><td>98.0%</td><td>99.0%</td><td class="green">+1.0%</td></tr>
+                <tr><td>Mean |JA-JB|</td><td>0.0623</td><td>0.0583</td><td class="green">-6.4% better</td></tr>
+                <tr><td>Latency</td><td>4.0s</td><td>4.4s</td><td class="muted">+10%</td></tr>
+                <tr><td>Tier changes</td><td colspan="2">1 up, 1 down</td><td class="green">net zero</td></tr>
+            </table>
+            <p class="prose" style="font-size:14px"><strong>Gate:</strong> +1.0% agreement is below the +2% ship threshold. Currently validating with Scale B (qwen2.5:32b) to determine if both scales benefit symmetrically. If both improve, the combined gain may cross the gate. This experiment also produced the first-ever dimension-level breakdown of our corpus quality.</p>
+            <div class="ref">Papers: <a href="https://arxiv.org/abs/2210.00720">Complexity-Based Prompting (2022)</a>, CoT for Assessment (2024)</div>
+        </div>
+    </div>
+</div>
+
+<!-- 03 — THE PROTOCOL -->
+<div class="section">
+    <div class="section-marker">03 &mdash; The Protocol</div>
+    <h2>How we test <em>every</em> change</h2>
+
+    <p class="prose">No scoring change is deployed based on theory alone. Every modification follows a five-step protocol that requires measured improvement against Royal Jelly ground truth.</p>
+
+    <div class="process-flow">
+        <div class="flow-step">
+            <span class="flow-num">01</span>
+            <div>
+                <div class="flow-title">SIGNAL</div>
+                <div class="flow-desc">Read the research paper. Extract a concrete change &mdash; not theory, but a specific modification to the scoring prompt, judge configuration, or evaluation method.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <span class="flow-num">02</span>
+            <div>
+                <div class="flow-title">PLAN</div>
+                <div class="flow-desc">Design an A/B test. Pull an evaluation set from 11,000+ scored deeds. Define the metric, the measurement, and the gate threshold.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <span class="flow-num">03</span>
+            <div>
+                <div class="flow-title">TEST</div>
+                <div class="flow-desc">Score the evaluation set with both the current and proposed approach. Offline only &mdash; never on the production tribunal. 500+ pairs minimum for confirmation.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <span class="flow-num">04</span>
+            <div>
+                <div class="flow-title">GATE</div>
+                <div class="flow-desc">+2% inter-judge agreement to ship. Below that: hold for more data or revert. The gate is non-negotiable &mdash; promising isn't good enough.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <span class="flow-num">05</span>
+            <div>
+                <div class="flow-title">DOCUMENT</div>
+                <div class="flow-desc">Every result &mdash; positive or negative &mdash; is published. Negative results prevent repeating failed approaches. The record is the product.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pull-quote">
+        We tested few-shot exemplars. They made things worse. That's in the record. Negative results are published because the process IS the product.
+        <cite>Research Ops Protocol &mdash; Swarm & Bee</cite>
+    </div>
+</div>
+
+<!-- 04 — VERIFY -->
+<div class="section">
+    <div class="section-marker">04 &mdash; The Judges</div>
+    <h2>Three independent <em>architectures</em></h2>
+
+    <p class="prose">Every pair is scored by two independent language models running on separate hardware. A third judge &mdash; the Inspector &mdash; audits the scoring after the fact. No model judges its own output.</p>
+
+    <div class="data-callout">
+        <div class="label">Tribunal Architecture</div>
+        <div class="row">
+            <span class="key">Scale A</span>
+            <span class="val">gemma3:12b</span>
+        </div>
+        <div class="row">
+            <span class="key">Scale B</span>
+            <span class="val">qwen2.5:32b</span>
+        </div>
+        <div class="row">
+            <span class="key">Scale C (Inspector)</span>
+            <span class="val">Swarm-Inspector</span>
+        </div>
+        <div class="row">
+            <span class="key">Drift threshold</span>
+            <span class="val gold">0.15</span>
+        </div>
+        <div class="row">
+            <span class="key">Validation</span>
+            <span class="val">2-pass per judge</span>
+        </div>
+        <div class="row">
+            <span class="key">Finality</span>
+            <span class="val">PostgreSQL &rarr; Merkle &rarr; Hedera</span>
+        </div>
+    </div>
+
+    <p class="prose">Different model families. Different parameter counts. Different hardware. When gemma3 and qwen2.5 independently agree that a pair is Royal Jelly, the signal is <strong>architecture-independent</strong> &mdash; not an artifact of one model's biases.</p>
+</div>
+
+</article>
+
+<!-- CTA -->
+<div class="cta-footer">
+    <h3>Verify it yourself.</h3>
+    <p>Every deed is searchable. Every score has two judges. Every experiment is documented.</p>
+    <div class="cta-row">
+        <a href="/deed/" class="btn btn-primary">SEARCH DEEDS</a>
+        <a href="/shop/" class="btn">BROWSE DATASETS</a>
+        <a href="/about/" class="btn">READ THE THESIS</a>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    &copy; 2025-2026 Swarm & Bee LLC &middot; Jupiter, FL &middot; <span>Validate the Validator. &middot; <a href="https://x.com/swarmandbee" style="color:var(--accent);text-decoration:none">@swarmandbee</a></span>
+</div>
+
+<script>
+function toggleExp(header){
+    const detail=header.nextElementSibling;
+    const toggle=header.querySelector('.exp-toggle');
+    detail.classList.toggle('open');
+    toggle.textContent=detail.classList.contains('open')?'Hide methodology \u2191':'View methodology \u2193';
+}
+// Live stats
+fetch('https://swarmandbee.ai/deed/api/energy').then(r=>r.json()).then(d=>{
+    const el=document.getElementById('stat-deeds');
+    if(d.totals&&d.totals.total_deeds)el.textContent=d.totals.total_deeds.toLocaleString();
+}).catch(()=>{});
+</script>
+
+</body>
+</html>

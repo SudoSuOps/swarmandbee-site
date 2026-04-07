@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Cook — Swarm & Bee | Your Domain, Our Scale</title>
+<meta name="description" content="Bespoke weight by the pound. Your domain, your spec, our dual-scale tribunal. Flight sheet to closing. Every setting frozen, every deed anchored. Private bare metal.">
+<meta property="og:title" content="Custom Cook — Swarm & Bee | Your Domain, Our Scale">
+<meta property="og:description" content="Bespoke weight by the pound. Flight sheet to closing. Two independent scales. Blockchain-anchored deeds.">
+<meta property="og:image" content="https://swarmandbee.ai/og-image.png">
+<meta property="og:url" content="https://swarmandbee.ai/builder/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swarmandbee.ai/builder/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Custom Cook — Bespoke AI Training Weight","provider":{"@type":"Organization","name":"Swarm & Bee"},"serviceType":"Custom AI Training Data Production","description":"Bespoke weight by the pound. Your domain, your spec, our dual-scale tribunal. Flight sheet to deed. Price per pound.","url":"https://swarmandbee.ai/builder/"}</script>
+<style>
+    :root {
+        --bg: #0a0a0a;
+        --bg-card: #111111;
+        --bg-card-hover: #161616;
+        --border: #1e1e1e;
+        --border-accent: #2a2a2a;
+        --text: #d4d4d4;
+        --text-muted: #737373;
+        --text-dim: #525252;
+        --accent: #d4a017;
+        --accent-dim: #b8860b;
+        --accent-glow: rgba(212, 160, 23, 0.08);
+        --green: #22c55e;
+        --red: #ef4444;
+        --blue: #4a9eff;
+        --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+        --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* ─── NAV (matches main site) ─── */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .nav-logo { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+    .nav-cta { border: 1px solid var(--accent) !important; color: var(--accent) !important; padding: 0.4rem 1rem; }
+    .nav-cta:hover { background: var(--accent-glow); }
+    .nav-toggle { display: none; cursor: pointer; color: var(--text-muted); font-size: 1.2rem; background: none; border: none; }
+
+    /* ─── LAYOUT ─── */
+    section { max-width: 1000px; margin: 0 auto; padding: 6rem 2rem; }
+    .section-label { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+    .section-title { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+    .section-subtitle { font-size: 1rem; color: var(--text-muted); margin-bottom: 3rem; max-width: 640px; }
+    .divider { width: 100%; height: 1px; background: var(--border); max-width: 1000px; margin: 0 auto; }
+
+    /* ─── HERO ─── */
+    .hero { padding-top: 10rem; padding-bottom: 5rem; max-width: 1000px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+    .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-title span { color: var(--accent); }
+    .hero-desc { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2rem; line-height: 1.8; }
+    .hero-rule { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); border: 1px solid var(--accent); padding: 0.75rem 1.5rem; display: inline-block; letter-spacing: 2px; transition: background 0.2s; }
+    .hero-rule:hover { background: var(--accent-glow); }
+
+    /* ─── FLIGHT SHEET ─── */
+    .flight-sheet { background: var(--bg-card); border: 1px solid var(--border); margin-bottom: 2rem; }
+    .fs-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .fs-title { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; }
+    .fs-status { font-family: var(--mono); font-size: 0.55rem; padding: 0.25rem 0.6rem; letter-spacing: 1px; }
+    .fs-approved { color: var(--green); border: 1px solid var(--green); }
+    .fs-section { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .fs-section-label { font-family: var(--mono); font-size: 0.5rem; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 0.5rem; text-transform: uppercase; }
+    .fs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .fs-field { padding: 0.5rem 0; border-bottom: 1px solid rgba(30,30,30,0.5); }
+    .fs-key { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); letter-spacing: 1px; }
+    .fs-val { font-family: var(--mono); font-size: 0.7rem; color: var(--text); margin-top: 2px; }
+    .fs-val.locked { color: var(--green); }
+    .fs-val.warn { color: var(--accent); }
+    .fs-footer { padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(34,197,94,0.03); }
+    .fs-permit { font-family: var(--mono); font-size: 0.65rem; color: var(--green); }
+    .fs-sig { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); }
+
+    /* ─── PERMIT STEPS ─── */
+    .permit-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    .pf-step { background: var(--bg-card); border: 1px solid var(--border); padding: 1.25rem; text-align: center; transition: border-color 0.2s; }
+    .pf-step:hover { border-color: var(--border-accent); }
+    .pf-num { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+    .pf-name { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
+    .pf-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ─── FROZEN GRID ─── */
+    .frozen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .frozen-card { background: var(--bg-card); border: 1px solid var(--border); padding: 1rem; transition: border-color 0.2s; }
+    .frozen-card:hover { border-color: var(--green); }
+    .frozen-icon { font-family: var(--mono); font-size: 0.7rem; color: var(--green); margin-bottom: 0.4rem; }
+    .frozen-name { font-weight: 600; font-size: 0.8rem; margin-bottom: 0.3rem; }
+    .frozen-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── VIOLATIONS ─── */
+    .violation-box { background: rgba(239,68,68,0.04); border: 1px solid rgba(239,68,68,0.15); padding: 1.5rem; margin-top: 1.5rem; }
+    .violation-title { font-family: var(--mono); font-size: 0.6rem; color: var(--red); letter-spacing: 2px; margin-bottom: 0.75rem; }
+    .violation-item { font-size: 0.8rem; color: var(--text-muted); padding: 0.25rem 0 0.25rem 1rem; position: relative; line-height: 1.7; }
+    .violation-item::before { content: ''; position: absolute; left: 0; top: 0.7rem; width: 6px; height: 1px; background: var(--red); }
+
+    /* ─── TIMELINE ─── */
+    .timeline { margin: 2rem 0; }
+    .tl-phase { display: flex; gap: 1rem; margin-bottom: 0; }
+    .tl-track { display: flex; flex-direction: column; align-items: center; min-width: 40px; }
+    .tl-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .tl-dot.green { border-color: var(--green); color: var(--green); }
+    .tl-dot.filled { background: var(--accent); color: var(--bg); }
+    .tl-line { flex: 1; width: 1px; background: var(--border-accent); margin: 4px 0; }
+    .tl-card { background: var(--bg-card); border: 1px solid var(--border); padding: 1rem 1.25rem; flex: 1; margin-bottom: 0.75rem; }
+    .tl-card.green-border { border-color: rgba(34,197,94,0.3); }
+    .tl-card.accent-border { border-color: rgba(212,160,23,0.3); }
+    .tl-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .tl-name { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; }
+    .tl-badge { font-family: var(--mono); font-size: 0.5rem; letter-spacing: 1px; padding: 0.15rem 0.5rem; border: 1px solid var(--border-accent); color: var(--text-muted); }
+    .tl-badge.green { color: var(--green); border-color: var(--green); }
+    .tl-badge.accent { color: var(--accent); border-color: var(--accent); }
+    .tl-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    .tl-email { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); margin-top: 0.5rem; }
+    .gate-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 0.75rem; }
+    .gate { background: var(--bg); border: 1px solid var(--border); padding: 0.5rem; text-align: center; }
+    .gate.final { border-color: var(--green); }
+    .gate-label { font-family: var(--mono); font-size: 0.55rem; color: var(--accent); }
+    .gate-pct { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; }
+    .gate-note { font-family: var(--mono); font-size: 0.5rem; color: var(--text-dim); }
+
+    /* ─── TRACEABILITY ─── */
+    .trace-box { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); line-height: 2.4; background: var(--bg-card); border: 1px solid var(--border); padding: 1.5rem; }
+    .trace-box .label { color: var(--accent); }
+    .trace-box .val-green { color: var(--green); }
+    .trace-box .val-blue { color: var(--blue); }
+
+    /* ─── FOOTER (matches main site) ─── */
+    footer { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
+    .footer-brand { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+    .footer-tagline { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); text-decoration: none; letter-spacing: 1px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── LIVE BAR ─── */
+    .live-bar { position: fixed; bottom: 0; width: 100%; background: rgba(10,10,10,0.95); border-top: 1px solid var(--border); padding: 0.5rem 1.5rem; display: flex; justify-content: center; gap: 1.5rem; font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); z-index: 100; }
+    .live-dot { color: var(--green); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: rgba(10,10,10,0.98); padding: 1.5rem 2rem; gap: 1rem; border-bottom: 1px solid var(--border); }
+        .nav-toggle { display: block; }
+        .permit-flow { grid-template-columns: 1fr 1fr; }
+        .frozen-grid { grid-template-columns: 1fr; }
+        .fs-grid { grid-template-columns: 1fr; }
+        .gate-grid { grid-template-columns: 1fr 1fr; }
+        section { padding: 4rem 1.5rem; }
+        footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">SWARM &amp; BEE</a>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <div class="nav-links">
+            <a href="/shop/">Shop</a>
+            <a href="/deed/">Deeds</a>
+            <a href="/chain/">Chain</a>
+            <a href="/cookbook/">Cookbook</a>
+            <a href="/about/">About</a>
+            <a href="/builder/" class="active">Builder</a>
+            <a href="/#contact" class="nav-cta">Book a Tour</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="section-label">Custom Cook</div>
+    <h1 class="hero-title">Your domain.<br>Our <span>scale</span>.</h1>
+    <p class="hero-desc">Bespoke weight by the pound. You define the domain. We run the tribunal. Every setting frozen in a flight sheet. Every pound weighed on two independent scales. Every deed anchored to blockchain. Price per pound.</p>
+    <a href="/shop/" class="hero-rule" style="text-decoration:none">SEE PRICES PER POUND &rarr;</a>
+</div>
+
+<div class="divider"></div>
+
+<!-- SAMPLE FLIGHT SHEET -->
+<section>
+    <div class="section-label">Flight Sheet</div>
+    <h2 class="section-title">The blueprint for every cook.</h2>
+    <p class="section-subtitle">Like architectural plans submitted to the city &mdash; every detail specified, reviewed, and approved before a single pair is weighed.</p>
+
+    <div class="flight-sheet">
+        <div class="fs-header">
+            <div class="fs-title">FLIGHT SHEET &mdash; PRM-2026-0406-001</div>
+            <div class="fs-status fs-approved">APPROVED</div>
+        </div>
+        <div class="fs-section">
+            <div class="fs-section-label">Job Specification</div>
+            <div class="fs-grid">
+                <div class="fs-field"><div class="fs-key">DOMAIN</div><div class="fs-val">Medical &mdash; 61 specialties</div></div>
+                <div class="fs-field"><div class="fs-key">PAIR COUNT</div><div class="fs-val">5,000</div></div>
+                <div class="fs-field"><div class="fs-key">SOURCE</div><div class="fs-val">MASTER_PLATINUM.jsonl</div></div>
+                <div class="fs-field"><div class="fs-key">BATCH SIZE</div><div class="fs-val locked">10 (frozen)</div></div>
+            </div>
+        </div>
+        <div class="fs-section">
+            <div class="fs-section-label">Scale Assignment</div>
+            <div class="fs-grid">
+                <div class="fs-field"><div class="fs-key">SCALE A</div><div class="fs-val locked">gemma3:12b &mdash; BASE UNMODIFIED</div></div>
+                <div class="fs-field"><div class="fs-key">SCALE B</div><div class="fs-val locked">qwen2.5:32b &mdash; BASE UNMODIFIED</div></div>
+                <div class="fs-field"><div class="fs-key">PROTOCOL</div><div class="fs-val locked">2-PASS VALIDATION</div></div>
+                <div class="fs-field"><div class="fs-key">DRIFT THRESHOLD</div><div class="fs-val locked">0.15 MAX</div></div>
+            </div>
+        </div>
+        <div class="fs-section">
+            <div class="fs-section-label">Hardware Assignment</div>
+            <div class="fs-grid">
+                <div class="fs-field"><div class="fs-key">SCALE A NODE</div><div class="fs-val">swarmrails-gpu2 &mdash; RTX PRO 4500 Blackwell 32GB</div></div>
+                <div class="fs-field"><div class="fs-key">SCALE B NODE</div><div class="fs-val">swarmrails-gpu0 &mdash; RTX PRO 6000 Blackwell 96GB</div></div>
+                <div class="fs-field"><div class="fs-key">POWER CAP</div><div class="fs-val locked">150W / 300W</div></div>
+                <div class="fs-field"><div class="fs-key">NETWORK</div><div class="fs-val">LAN 192.168.0.x (air-gapped from internet)</div></div>
+            </div>
+        </div>
+        <div class="fs-section">
+            <div class="fs-section-label">Weighing Parameters</div>
+            <div class="fs-grid">
+                <div class="fs-field"><div class="fs-key">TEMPERATURE</div><div class="fs-val locked">0.1 (frozen)</div></div>
+                <div class="fs-field"><div class="fs-key">MAX TOKENS</div><div class="fs-val locked">200 (frozen)</div></div>
+                <div class="fs-field"><div class="fs-key">PROMPT VERSION</div><div class="fs-val locked">WEIGHING_PROMPT_v2 (SHA256 hash on file)</div></div>
+                <div class="fs-field"><div class="fs-key">CLASSIFICATION</div><div class="fs-val locked">RJ &ge;0.85 &middot; Honey 0.70&ndash;0.84 &middot; Propolis &lt;0.70</div></div>
+            </div>
+        </div>
+        <div class="fs-section">
+            <div class="fs-section-label">Economics</div>
+            <div class="fs-grid">
+                <div class="fs-field"><div class="fs-key">DOMAIN HASH</div><div class="fs-val">MedHash &mdash; $0.0072/lb</div></div>
+                <div class="fs-field"><div class="fs-key">ENERGY ESTIMATE</div><div class="fs-val">~6.3 MJ (500W fleet)</div></div>
+                <div class="fs-field"><div class="fs-key">ETA</div><div class="fs-val">~20 hours</div></div>
+                <div class="fs-field"><div class="fs-key">EST. RJ YIELD</div><div class="fs-val warn">87&ndash;97% (based on prior runs)</div></div>
+            </div>
+        </div>
+        <div class="fs-footer">
+            <div class="fs-permit">PERMIT ISSUED: PRM-2026-0406-001</div>
+            <div class="fs-sig">Approved by: operator &middot; 2026-04-06 15:05 UTC</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PERMIT PROCESS -->
+<section>
+    <div class="section-label">Permit Process</div>
+    <h2 class="section-title">Four gates. Every one required.</h2>
+    <p class="section-subtitle">No permit, no build. Every run is planned, reviewed, frozen, and executed under permit.</p>
+
+    <div class="permit-flow">
+        <div class="pf-step">
+            <div class="pf-num">1</div>
+            <div class="pf-name">Draft</div>
+            <div class="pf-desc">Operator fills out flight sheet. Domain, scales, hardware, settings, cost estimate.</div>
+        </div>
+        <div class="pf-step">
+            <div class="pf-num">2</div>
+            <div class="pf-name">Review</div>
+            <div class="pf-desc">Reviewer inspects every field. Scales verified as base. Settings validated.</div>
+        </div>
+        <div class="pf-step">
+            <div class="pf-num">3</div>
+            <div class="pf-name">Freeze</div>
+            <div class="pf-desc">All settings locked. SHA256 hash computed. No changes after freeze.</div>
+        </div>
+        <div class="pf-step">
+            <div class="pf-num">4</div>
+            <div class="pf-name">Execute</div>
+            <div class="pf-desc">Tribunal runs under permit. Permit ID stamped on every deed. Auditable forever.</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT GETS FROZEN -->
+<section>
+    <div class="section-label">Frozen at Permit</div>
+    <h2 class="section-title">Once approved, nothing changes.</h2>
+    <p class="section-subtitle">The flight sheet hash proves settings weren't altered between approval and execution.</p>
+
+    <div class="frozen-grid">
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Scale Models</div><div class="frozen-desc">Which base models, which versions. Can't swap scales mid-run.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Temperature</div><div class="frozen-desc">Weighing temperature frozen. Affects output determinism.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Max Tokens</div><div class="frozen-desc">Response length cap frozen. Prevents weight truncation.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Weighing Prompt</div><div class="frozen-desc">Exact prompt text hashed. Same prompt, same evaluation criteria.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Drift Threshold</div><div class="frozen-desc">Maximum allowed drift between passes. Controls quality gate.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Classification</div><div class="frozen-desc">Tier boundaries frozen. RJ/Honey/Propolis thresholds immutable.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Hardware</div><div class="frozen-desc">Which GPUs, which nodes. Silicon assignment frozen.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Batch Size</div><div class="frozen-desc">How many pairs per weighing cycle. Affects throughput timing.</div></div>
+        <div class="frozen-card"><div class="frozen-icon">LOCKED</div><div class="frozen-name">Power Caps</div><div class="frozen-desc">GPU wattage limits frozen. Affects thermal and timing.</div></div>
+    </div>
+
+    <div class="violation-box">
+        <div class="violation-title">PERMIT VIOLATIONS &mdash; AUTO REJECTION</div>
+        <div class="violation-item">Running tribunal without an approved permit &rarr; all deeds VOID</div>
+        <div class="violation-item">Changing settings after freeze &rarr; permit REVOKED, run terminated</div>
+        <div class="violation-item">Using fine-tuned model as scale &rarr; permit DENIED at review</div>
+        <div class="violation-item">Single scale instead of dual &rarr; permit DENIED</div>
+        <div class="violation-item">Skipping 2-pass validation &rarr; permit DENIED</div>
+        <div class="violation-item">Drift threshold above 0.20 &rarr; permit DENIED</div>
+        <div class="violation-item">Flight sheet hash mismatch at execution &rarr; run HALTED, audit triggered</div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLIENT TIMELINE -->
+<section>
+    <div class="section-label">Client In The Loop</div>
+    <h2 class="section-title">You see everything. At every phase.</h2>
+    <p class="section-subtitle">No black boxes. No "we'll send it when it's done." Every phase is inspected, reported, and requires your acknowledgment.</p>
+
+    <div class="timeline">
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot">1</div><div class="tl-line"></div></div>
+            <div class="tl-card">
+                <div class="tl-header">
+                    <div class="tl-name">SCOPE &amp; PLAN</div>
+                    <div class="tl-badge accent">CLIENT NOTIFIED</div>
+                </div>
+                <div class="tl-desc">Domain selected. Pair count defined. System prompts reviewed. Price per pound quoted. Flight sheet drafted and sent for review.</div>
+                <div class="tl-email">&#9993; Email: Flight sheet ready for your review</div>
+            </div>
+        </div>
+
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot">2</div><div class="tl-line"></div></div>
+            <div class="tl-card">
+                <div class="tl-header">
+                    <div class="tl-name">CALIBRATION</div>
+                    <div class="tl-badge accent">CLIENT INSPECTION</div>
+                </div>
+                <div class="tl-desc">50 pairs weighed through the full tribunal. Real latency, real power draw, real RJ rate measured. Calibration report sent. Cost per pound validated.</div>
+                <div class="tl-email">&#9993; Email: Calibration report &mdash; 50 pairs weighed, here's what we measured</div>
+            </div>
+        </div>
+
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot green">3</div><div class="tl-line"></div></div>
+            <div class="tl-card green-border">
+                <div class="tl-header">
+                    <div class="tl-name" style="color:var(--green)">PERMIT ISSUED</div>
+                    <div class="tl-badge green">CLIENT APPROVAL REQUIRED</div>
+                </div>
+                <div class="tl-desc"><strong style="color:var(--text)">Nothing runs without this.</strong> Client reviews the flight sheet + calibration, approves the plan, issues the permit. All settings frozen. SHA256 hash computed. This is the go/no-go gate.</div>
+                <div class="tl-email" style="color:var(--green)">&#9993; Email: Permit issued &mdash; cook authorized. Settings locked.</div>
+            </div>
+        </div>
+
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot">4</div><div class="tl-line"></div></div>
+            <div class="tl-card">
+                <div class="tl-header">
+                    <div class="tl-name">COOK &mdash; GATE INSPECTIONS</div>
+                    <div class="tl-badge accent">CLIENT NOTIFIED &times;4</div>
+                </div>
+                <div class="tl-desc">Tribunal runs under permit. At each 25% gate, you get a report: pairs weighed, tier breakdown, quality metrics, cost vs estimate. Inspect any pair at <a href="/deed/" style="color:var(--accent)">swarmandbee.ai/deed/</a> in real time.</div>
+                <div class="gate-grid">
+                    <div class="gate"><div class="gate-label">GATE 1</div><div class="gate-pct">25%</div><div class="gate-note">&#9993; report</div></div>
+                    <div class="gate"><div class="gate-label">GATE 2</div><div class="gate-pct">50%</div><div class="gate-note">&#9993; report</div></div>
+                    <div class="gate"><div class="gate-label">GATE 3</div><div class="gate-pct">75%</div><div class="gate-note">&#9993; report</div></div>
+                    <div class="gate final"><div class="gate-label" style="color:var(--green)">FINAL</div><div class="gate-pct">100%</div><div class="gate-note" style="color:var(--green)">&#9993; complete</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot">5</div><div class="tl-line"></div></div>
+            <div class="tl-card">
+                <div class="tl-header">
+                    <div class="tl-name">CLOSING STATEMENT</div>
+                    <div class="tl-badge accent">CLIENT INSPECTION</div>
+                </div>
+                <div class="tl-desc">Actual vs estimated: throughput, cost per pound, quality, time. Every variance explained. Honest accounting. The closing statement is the final record of what was cooked and what it cost.</div>
+                <div class="tl-email">&#9993; Email: Closing statement attached &mdash; review actual vs estimated</div>
+            </div>
+        </div>
+
+        <div class="tl-phase">
+            <div class="tl-track"><div class="tl-dot filled">6</div></div>
+            <div class="tl-card accent-border">
+                <div class="tl-header">
+                    <div class="tl-name" style="color:var(--accent)">DELIVERY</div>
+                    <div class="tl-badge accent">CLIENT RECEIVES WEIGHT</div>
+                </div>
+                <div class="tl-desc">ZIP package delivered: 5 formats, deed certificates, offering memorandum, quality report, closing statement. You now own a defendable, deeded, blockchain-anchored asset. Priced by the pound.</div>
+                <div class="tl-email">&#9993; Email: Your weight is ready &mdash; download link + all closing documents</div>
+            </div>
+        </div>
+    </div>
+
+    <p style="text-align:center;font-family:var(--mono);font-size:0.65rem;color:var(--text-dim);margin-top:1.5rem">
+        8 client notifications. 4 gate inspections. 2 approval gates. Zero black boxes.
+    </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRACEABILITY -->
+<section>
+    <div class="section-label">Traceability</div>
+    <h2 class="section-title">Every deed traces to its permit.</h2>
+    <p class="section-subtitle">Full chain of custody from pair to blockchain.</p>
+
+    <div class="trace-box">
+        <div><span class="label">DEED</span> SB-2026-0406-00847</div>
+        <div>&nbsp;&nbsp;&darr; issued under</div>
+        <div><span class="label">PERMIT</span> PRM-2026-0406-001</div>
+        <div>&nbsp;&nbsp;&darr; weighed by</div>
+        <div><span class="val-green">SCALES</span> gemma3:12b (base) + qwen2.5:32b (base)</div>
+        <div>&nbsp;&nbsp;&darr; on</div>
+        <div><span class="val-blue">HARDWARE</span> swarmrails-gpu2 + swarmrails-gpu0</div>
+        <div>&nbsp;&nbsp;&darr; with</div>
+        <div><span class="val-green">SETTINGS</span> temp=0.1, max_tokens=200, drift&le;0.15 (FROZEN)</div>
+        <div>&nbsp;&nbsp;&darr; verified by</div>
+        <div><span class="label">SWARMTITLE</span> permit on file, settings match, scales base</div>
+        <div>&nbsp;&nbsp;&darr; anchored to</div>
+        <div><span class="label">HEDERA</span> 0.0.10291838 &mdash; PERMANENT</div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <div class="footer-brand">SWARM &amp; BEE</div>
+        <div class="footer-tagline">Intelligence by the pound.</div>
+    </div>
+    <div class="footer-links">
+        <a href="/shop/">Shop</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/chain/">Chain</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/SudoSuOps">GitHub</a>
+    </div>
+</footer>
+
+<!-- LIVE STATS BAR -->
+<div class="live-bar">
+    <span class="live-dot">&#9679;</span>
+    <span id="ls">loading...</span>
+</div>
+<script>fetch("/deed/api/stats").then(r=>r.json()).then(d=>{document.getElementById("ls").innerHTML=d.total.toLocaleString()+" deeds filed | "+(d.tiers["royal-jelly"]||0).toLocaleString()+" Royal Jelly | "+d.batches+" Merkle batches"}).catch(()=>{document.getElementById("ls").textContent="offline"});</script>
+
+</body>
+</html>

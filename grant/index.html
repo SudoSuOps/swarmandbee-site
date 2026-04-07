@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Master Writer — AI grant writing expert fine-tuned on 35,957 Royal Jelly pairs. Ask any grants question. Powered by Gemma 4 31B.">
+<meta property="og:title" content="Master Writer — Grant Domain Expert | Swarm & Bee">
+<meta property="og:description" content="Fine-tuned Gemma 4 31B. 35,957 Royal Jelly pairs. Ask any grants question.">
+<meta property="og:url" content="https://swarmandbee.ai/grant/">
+<title>Master Writer — Grant Domain Expert | Swarm & Bee</title>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--green:#22c55e;--red:#ef4444;--blue:#4a9eff;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace;--gold-glow:0 0 20px rgba(212,160,23,0.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh}
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100}
+.nav-logo{font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:12px;font-size:9px}
+.nav-links a{color:var(--dim);text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes glow{0%,100%{box-shadow:0 0 5px rgba(212,160,23,0.2)}50%{box-shadow:0 0 25px rgba(212,160,23,0.4)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes typing{from{width:0}to{width:100%}}
+
+.main{max-width:900px;margin:0 auto;padding:64px 20px 40px}
+
+/* Hero */
+.hero{text-align:center;padding:40px 0 30px;animation:fadeIn 0.8s ease}
+.hero-badge{display:inline-block;font-size:9px;color:var(--accent);border:1px solid rgba(212,160,23,0.3);padding:4px 12px;letter-spacing:3px;margin-bottom:16px}
+.hero h1{font-size:28px;color:var(--accent);letter-spacing:6px;font-weight:300;margin-bottom:8px}
+.hero h2{font-size:13px;color:var(--text);font-weight:400;margin-bottom:6px}
+.hero .sub{font-size:11px;color:var(--dim);line-height:1.6}
+
+/* Stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:24px 0;animation:fadeIn 1s ease 0.2s both}
+.stat{background:var(--card);padding:14px 12px;text-align:center}
+.stat .v{font-size:18px;color:var(--accent);font-weight:700;display:block}
+.stat .l{font-size:8px;color:var(--dim);letter-spacing:2px;margin-top:4px;display:block}
+
+/* Eval loss chart */
+.chart-section{background:var(--card);border:1px solid var(--border);padding:20px;margin:16px 0;animation:fadeIn 1s ease 0.4s both}
+.chart-title{font-size:10px;color:var(--dim);letter-spacing:2px;margin-bottom:12px}
+.loss-chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding:0 4px}
+.loss-bar{flex:1;background:linear-gradient(to top,rgba(212,160,23,0.8),rgba(212,160,23,0.3));border-radius:2px 2px 0 0;position:relative;transition:all 0.3s}
+.loss-bar:hover{background:linear-gradient(to top,rgba(212,160,23,1),rgba(212,160,23,0.5))}
+.loss-bar .tip{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--accent);white-space:nowrap;opacity:0;transition:opacity 0.2s}
+.loss-bar:hover .tip{opacity:1}
+.loss-labels{display:flex;gap:3px;padding:4px 4px 0;font-size:7px;color:var(--dim)}
+.loss-labels span{flex:1;text-align:center}
+
+/* Prompt interface */
+.prompt-section{margin:24px 0;animation:fadeIn 1s ease 0.6s both}
+.prompt-box{background:var(--card);border:1px solid var(--border)}
+.prompt-header{background:rgba(20,20,32,0.8);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;justify-content:space-between}
+.prompt-header-left{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.prompt-title{font-size:9px;color:var(--dim);letter-spacing:2px;margin-left:8px}
+.model-badge{font-size:8px;color:var(--green);border:1px solid rgba(34,197,94,0.3);padding:2px 8px;border-radius:2px}
+.prompt-body{padding:16px;min-height:200px;max-height:50vh;overflow-y:auto;font-size:12px;line-height:1.8}
+.prompt-body .line{white-space:pre-wrap;word-break:break-all}
+.prompt-body .system{color:var(--dim);font-style:italic}
+.prompt-body .user{color:var(--blue)}
+.prompt-body .assistant{color:var(--text)}
+.prompt-body .thinking{color:var(--dim);animation:pulse 1.5s infinite}
+.input-row{display:flex;align-items:center;border-top:1px solid var(--border);padding:10px 16px;gap:8px}
+.input-prompt{color:var(--accent);font-size:12px;flex-shrink:0}
+.input-box{flex:1;background:transparent;border:none;color:var(--text);font-family:var(--mono);font-size:12px;outline:none}
+.send-btn{background:rgba(212,160,23,0.15);border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:10px;padding:4px 12px;cursor:pointer}
+.send-btn:hover{background:rgba(212,160,23,0.3)}
+
+/* Quick prompts */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.quick a{font-size:9px;color:var(--accent);border:1px solid var(--border);padding:4px 10px;text-decoration:none;cursor:pointer;transition:all 0.2s}
+.quick a:hover{border-color:var(--accent);background:rgba(212,160,23,0.1)}
+
+/* Proof of Location */
+.pol{background:var(--card);border:1px solid var(--border);padding:20px;margin:24px 0;animation:fadeIn 1s ease 0.8s both}
+.pol-title{font-size:10px;color:var(--accent);letter-spacing:3px;margin-bottom:16px}
+.pol-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+.pol-card{background:rgba(4,4,10,0.5);border:1px solid var(--border);padding:16px 12px}
+.pol-card .grade{font-size:28px;font-weight:700;margin-bottom:4px}
+.pol-card .label{font-size:8px;color:var(--dim);letter-spacing:2px}
+.pol-card .score{font-size:11px;margin-top:6px}
+.pol-arrow{font-size:20px;color:var(--accent)}
+.grade-f{color:var(--red)}.grade-b{color:var(--accent)}.grade-delta{color:var(--green)}
+
+/* Footer */
+.footer{text-align:center;padding:30px 0;font-size:9px;color:var(--dim);border-top:1px solid var(--border);margin-top:30px;line-height:1.8}
+.footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+    .stats-bar{grid-template-columns:repeat(2,1fr)}
+    .pol-grid{grid-template-columns:1fr;gap:8px}
+    .pol-arrow{transform:rotate(90deg)}
+    .hero h1{font-size:20px;letter-spacing:3px}
+    .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="nav">
+    <a href="/" class="nav-logo"><span class="live-dot"></span>SWARM & BEE</a>
+    <div class="nav-links">
+        <a href="/about/">About</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/chain/">Arena</a>
+        <a href="/shop/">Shop</a>
+        <a href="/graph/">Graph</a>
+        <a href="/geo/">GEO</a>
+        <a href="/status/">Status</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="hero">
+        <div class="hero-badge">FINE-TUNED GEMMA 4 31B</div>
+        <h1>MASTER WRITER</h1>
+        <h2>Grant Domain Expert</h2>
+        <div class="sub">35,957 Royal Jelly pairs | 3,204 training steps | 36 hours cooked at 300W<br>Dual-judge scored. Blockchain anchored. Slow cooked on Blackwell.</div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat"><span class="v" id="s-pairs">35,957</span><span class="l">RJ PAIRS</span></div>
+        <div class="stat"><span class="v" id="s-loss">0.5159</span><span class="l">EVAL LOSS</span></div>
+        <div class="stat"><span class="v" id="s-deeds">6,700+</span><span class="l">DEEDS FILED</span></div>
+        <div class="stat"><span class="v" id="s-rj">97.9%</span><span class="l">RJ YIELD</span></div>
+    </div>
+
+    <!-- Eval loss chart -->
+    <div class="chart-section">
+        <div class="chart-title">EVAL LOSS TRAJECTORY — 3,204 STEPS</div>
+        <div class="loss-chart" id="loss-chart"></div>
+        <div class="loss-labels" id="loss-labels"></div>
+    </div>
+
+    <!-- Proof of Location -->
+    <div class="pol">
+        <div class="pol-title">PROOF OF LOCATION</div>
+        <div class="pol-grid">
+            <div class="pol-card">
+                <div class="grade grade-f">F</div>
+                <div class="label">BASE MODEL</div>
+                <div class="score">Generic responses<br>No grant expertise</div>
+            </div>
+            <div class="pol-arrow">&rarr;</div>
+            <div class="pol-card" style="border-color:rgba(212,160,23,0.4);animation:glow 3s infinite">
+                <div class="grade grade-b">A-</div>
+                <div class="label">MASTER WRITER</div>
+                <div class="score">Board-certified level<br>Domain expert</div>
+            </div>
+            <div class="pol-arrow">=</div>
+            <div class="pol-card">
+                <div class="grade grade-delta">+107%</div>
+                <div class="label">PROVEN DELTA</div>
+                <div class="score">Measured by tribunal<br>Blockchain anchored</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt interface -->
+    <div class="prompt-section">
+        <div class="quick">
+            <a onclick="ask('How do I structure a 501(c)(3) application for a community health nonprofit?')">501(c)(3) setup</a>
+            <a onclick="ask('What are the most common reasons SBIR Phase I proposals get rejected?')">SBIR rejections</a>
+            <a onclick="ask('Write a project narrative for a USDA Rural Development grant for a food processing facility')">USDA narrative</a>
+            <a onclick="ask('Compare fiscal sponsorship vs forming a new nonprofit for a first-time grant applicant')">fiscal sponsorship</a>
+            <a onclick="ask('What indirect cost rate should a small nonprofit use for federal grants?')">indirect costs</a>
+            <a onclick="ask('Draft a logic model for a workforce development program targeting formerly incarcerated individuals')">logic model</a>
+        </div>
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <div class="prompt-header-left">
+                    <div class="dot" style="background:var(--red)"></div>
+                    <div class="dot" style="background:var(--accent)"></div>
+                    <div class="dot" style="background:var(--green)"></div>
+                    <span class="prompt-title">MASTER WRITER — LIVE</span>
+                </div>
+                <span class="model-badge" id="model-badge">LOADING...</span>
+            </div>
+            <div class="prompt-body" id="output"></div>
+            <div class="input-row">
+                <span class="input-prompt">grant&gt;</span>
+                <input class="input-box" id="input" placeholder="Ask any grants question..." autofocus>
+                <button class="send-btn" onclick="sendQuery()">SEND</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- What it knows -->
+    <div class="chart-section">
+        <div class="chart-title">TRAINING DOMAINS</div>
+        <div style="font-size:11px;line-height:2;color:var(--dim)">
+            <span style="color:var(--accent)">501(c)(3) formation</span> &middot;
+            <span style="color:var(--text)">SBIR/STTR proposals</span> &middot;
+            <span style="color:var(--accent)">federal grant narratives</span> &middot;
+            <span style="color:var(--text)">logic models</span> &middot;
+            <span style="color:var(--accent)">budget justifications</span> &middot;
+            <span style="color:var(--text)">fiscal sponsorship</span> &middot;
+            <span style="color:var(--accent)">indirect cost rates</span> &middot;
+            <span style="color:var(--text)">compliance & reporting</span> &middot;
+            <span style="color:var(--accent)">foundation grants</span> &middot;
+            <span style="color:var(--text)">needs assessments</span> &middot;
+            <span style="color:var(--accent)">evaluation plans</span> &middot;
+            <span style="color:var(--text)">letters of support</span> &middot;
+            <span style="color:var(--accent)">sustainability plans</span> &middot;
+            <span style="color:var(--text)">capacity building</span> &middot;
+            <span style="color:var(--accent)">organizational development</span> &middot;
+            <span style="color:var(--text)">nonprofit governance</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="/">SWARM & BEE</a> &middot; <a href="/deed/">Deeds</a> &middot; <a href="/shop/">Shop</a> &middot; <a href="/chain/">Arena</a><br>
+        Fine-tuned on Blackwell RTX PRO 6000 &middot; 300W slow cook &middot; 36 hours<br>
+        Validate the Validator. Prove the Location.
+    </div>
+</div>
+
+<script>
+const API_BASE = '/grant/api';
+const $=id=>document.getElementById(id);
+const out=$('output');
+const inp=$('input');
+
+// Eval loss data
+const evalData = [
+    {step:320, loss:0.7534},
+    {step:640, loss:0.6339},
+    {step:960, loss:0.5919},
+    {step:1280, loss:0.5663},
+    {step:1600, loss:0.5378},
+    {step:1920, loss:0.5250},
+    {step:2240, loss:0.5194},
+    {step:2560, loss:0.5164},
+    {step:2880, loss:0.5159},
+];
+
+function renderChart(){
+    const chart=$('loss-chart');
+    const labels=$('loss-labels');
+    const maxLoss=0.80, minLoss=0.48;
+    const range=maxLoss-minLoss;
+    evalData.forEach((d,i)=>{
+        const pct=((d.loss-minLoss)/range)*100;
+        const bar=document.createElement('div');
+        bar.className='loss-bar';
+        bar.style.height=pct+'%';
+        if(i===evalData.length-1){bar.style.background='linear-gradient(to top,rgba(34,197,94,0.8),rgba(34,197,94,0.3))'}
+        bar.innerHTML=`<span class="tip">${d.loss.toFixed(4)}</span>`;
+        chart.appendChild(bar);
+        const lbl=document.createElement('span');
+        lbl.textContent=d.step;
+        labels.appendChild(lbl);
+    });
+}
+
+function print(html){out.innerHTML+=`<div class="line">${html}</div>`;out.scrollTop=out.scrollHeight}
+
+async function ask(text){
+    inp.value=text;
+    sendQuery();
+}
+
+async function sendQuery(){
+    const q=inp.value.trim();
+    if(!q)return;
+    inp.value='';
+    print(`<span class="user">You:</span> ${q}`);
+    print('<span class="thinking">Master Writer is thinking...</span>');
+
+    try{
+        const r=await fetch(API_BASE+'/generate',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({prompt:q})
+        });
+        // Remove thinking line
+        out.removeChild(out.lastChild);
+        if(!r.ok){
+            const err=await r.json().catch(()=>({error:'API error'}));
+            print(`<span style="color:var(--red)">Error: ${err.error||r.status}</span>`);
+            return;
+        }
+        const data=await r.json();
+        print(`<span class="assistant"><span style="color:var(--accent)">Master Writer:</span> ${data.response||data.text||'No response'}</span>`);
+        if(data.tokens_per_sec) print(`<span style="color:var(--dim);font-size:10px">${data.tokens_per_sec} tok/s | ${data.total_tokens||'?'} tokens</span>`);
+    }catch(e){
+        out.removeChild(out.lastChild);
+        print(`<span style="color:var(--red)">Model not deployed yet. Cook finishes soon.</span>`);
+        print(`<span style="color:var(--dim)">Gemma 4 31B is at step 3,026/3,204 (94%). Check back in ~3 hours.</span>`);
+    }
+    out.scrollTop=out.scrollHeight;
+}
+
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendQuery()});
+
+// Check model status
+async function checkModel(){
+    try{
+        const r=await fetch(API_BASE+'/status');
+        const d=await r.json();
+        $('model-badge').textContent=d.status==='online'?'ONLINE':'DEPLOYING...';
+        $('model-badge').style.color=d.status==='online'?'var(--green)':'var(--accent)';
+        $('model-badge').style.borderColor=d.status==='online'?'rgba(34,197,94,0.3)':'rgba(212,160,23,0.3)';
+    }catch(e){
+        $('model-badge').textContent='COOKING...';
+        $('model-badge').style.color='var(--accent)';
+        $('model-badge').style.borderColor='rgba(212,160,23,0.3)';
+    }
+}
+
+// Init
+renderChart();
+checkModel();
+setInterval(checkModel,30000);
+
+// Welcome message
+print('<span style="color:var(--accent)">Master Writer</span> — Grant Domain Expert');
+print('<span style="color:var(--dim)">Fine-tuned Gemma 4 31B on 35,957 Royal Jelly pairs.</span>');
+print('<span style="color:var(--dim)">Scored by dual-scale tribunal. Blockchain anchored.</span>');
+print('');
+print('<span style="color:var(--dim)">Type a grants question or click a quick prompt above.</span>');
+print('');
+
+// Update stats from live API
+async function updateStats(){
+    try{
+        const s=await fetch('/deed/api/domains').then(r=>r.json());
+        const grants=s.domains.find(d=>d.domain==='grants');
+        if(grants){
+            $('s-deeds').textContent=grants.total.toLocaleString();
+            $('s-rj').textContent=((grants.royal_jelly/grants.total)*100).toFixed(1)+'%';
+        }
+    }catch(e){}
+}
+updateStats();
+</script>
+</body>
+</html>

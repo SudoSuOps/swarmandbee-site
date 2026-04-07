@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Swarm & Bee | Proof of Location for AI Training Data</title>
+<meta name="description" content="We don't sell datasets. We sell relocation — measurable movement from generic to specialist AI capability. Dual-scale weighed. Deed certified. Proof of Location. By Donovan Mackey, 30yr CRE, Jupiter FL.">
+<meta property="og:title" content="About Swarm & Bee — Proof of Location for AI">
+<meta property="og:description" content="We relocate your AI model from generic to specialist and prove it worked. Two scales. Blockchain-anchored. $29.">
+<meta property="og:image" content="https://swarmandbee.ai/og-image.png">
+<meta property="og:url" content="https://swarmandbee.ai/about/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swarmandbee.ai/about/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About Swarm & Bee","url":"https://swarmandbee.ai/about/","description":"The thesis behind Swarm & Bee. Why AI training data needs a chain of custody."}</script>
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--muted:#7a7a90;--dim:#505068;--accent:#d4a017;--accent-dim:#8a6a10;--green:#22c55e;--blue:#4a9eff;--red:#ef4444;--serif:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono','SF Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:100}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:16px;font-family:var(--mono);font-size:10px}
+.nav-links a{color:var(--dim);text-decoration:none;letter-spacing:1px}.nav-links a:hover{color:var(--accent)}
+.nav-links a.cta{color:#04040a;background:var(--accent);padding:5px 14px;font-weight:700}
+
+/* HERO */
+.hero{padding:140px 0 80px;text-align:center;position:relative;background:linear-gradient(180deg,rgba(212,160,23,0.03) 0%,transparent 60%),var(--bg)}
+.hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--accent-dim),transparent)}
+.hero-label{font-family:var(--mono);font-size:9px;letter-spacing:5px;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1.15;max-width:800px;margin:0 auto 20px;letter-spacing:1px}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero-sub{font-family:var(--serif);font-size:18px;color:var(--muted);font-style:italic;max-width:600px;margin:0 auto}
+
+/* ARTICLE */
+article{max-width:720px;margin:0 auto;padding:0 24px}
+.section{padding:60px 0;position:relative}
+.section+.section{border-top:1px solid var(--border)}
+
+.section-marker{font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-marker::before{content:'';width:24px;height:1px;background:var(--accent)}
+
+.section h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:400;line-height:1.2;margin-bottom:24px;letter-spacing:0.5px}
+.section h2 em{font-style:italic;color:var(--accent);font-weight:500}
+
+.prose{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--muted);margin-bottom:20px}
+.prose strong{color:var(--text);font-weight:600}
+
+/* PULL QUOTE */
+.pull-quote{margin:40px -40px;padding:32px 40px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(212,160,23,0.04),transparent);font-family:var(--serif);font-size:24px;font-style:italic;font-weight:300;line-height:1.5;color:var(--text);letter-spacing:0.3px}
+.pull-quote cite{display:block;font-family:var(--mono);font-size:10px;font-style:normal;color:var(--accent-dim);letter-spacing:2px;margin-top:12px}
+
+/* DATA CALLOUT */
+.data-callout{background:var(--card);border:1px solid var(--border);padding:20px 24px;margin:24px 0;font-family:var(--mono);font-size:12px;line-height:1.8}
+.data-callout .label{font-size:8px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.data-callout .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+.data-callout .row:last-child{border:none}
+.data-callout .key{color:var(--dim)}
+.data-callout .val{color:var(--text);font-weight:600}
+.data-callout .val.gold{color:var(--accent)}
+.data-callout .val.green{color:var(--green)}
+
+/* TIER DISPLAY */
+.tier-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:24px 0}
+.tier-card{background:var(--card);border:1px solid var(--border);padding:20px;text-align:center}
+.tier-card.active{border-color:var(--accent)}
+.tier-score{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:2px}
+.tier-name{font-family:var(--serif);font-size:22px;font-weight:500;margin:6px 0}
+.tier-range{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.tier-desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* PROCESS STEPS */
+.process-flow{margin:32px 0}
+.flow-step{display:flex;gap:20px;margin-bottom:0;padding:16px 0;border-bottom:1px solid var(--border)}
+.flow-step:last-child{border:none}
+.flow-num{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:28px;padding-top:2px}
+.flow-title{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.flow-desc{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.6}
+
+/* PROOF BOXES */
+.proof-row{display:flex;gap:8px;margin:24px 0}
+.proof-item{flex:1;background:var(--card);border:1px solid var(--border);padding:12px;text-align:center}
+.proof-item.active{border-color:var(--accent);background:rgba(212,160,23,0.03)}
+.proof-num{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:2px}
+.proof-name{font-family:var(--mono);font-size:10px;font-weight:600;margin-top:4px}
+
+/* INFRA GRID */
+.infra-list{margin:24px 0}
+.infra-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.infra-item:last-child{border:none}
+.infra-role{color:var(--dim);min-width:100px}
+.infra-hw{color:var(--text);font-weight:600;flex:1;text-align:right}
+
+/* FOUNDER */
+.founder-section{background:var(--card);border:1px solid var(--border);padding:40px;margin:40px 0}
+.founder-name{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:4px}
+.founder-title{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:20px}
+.founder-quote{font-family:var(--serif);font-size:20px;font-style:italic;font-weight:300;color:var(--text);line-height:1.6;margin-bottom:16px}
+.founder-bio{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.7}
+
+/* CTA FOOTER */
+.cta-footer{text-align:center;padding:60px 0;border-top:1px solid var(--border)}
+.cta-footer h3{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:8px}
+.cta-footer p{font-family:var(--serif);font-size:15px;color:var(--muted);font-style:italic;margin-bottom:24px}
+.cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:10px;padding:12px 24px;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;letter-spacing:2px;transition:all 0.2s;display:inline-block}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#04040a;border-color:var(--accent);font-weight:700}
+.btn-primary:hover{background:var(--accent-dim)}
+
+/* BOTTOM */
+.bottom-bar{text-align:center;padding:24px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:2px;border-top:1px solid var(--border)}
+.bottom-bar span{color:var(--accent)}
+
+@media(max-width:700px){
+    .pull-quote{margin:24px 0;padding:20px;font-size:20px}
+    .tier-grid{grid-template-columns:1fr}
+    .proof-row{flex-wrap:wrap}
+    .proof-item{min-width:calc(50% - 4px)}
+    nav{padding:0 16px}
+    .nav-links{gap:8px}
+    .hero{padding:100px 20px 60px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="nav-logo">SWARM & BEE</a>
+    <div class="nav-links">
+        <a href="/geo/">GEO</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/title/">Title</a>
+        <a href="/builder/">Builder</a>
+        <a href="/status/">Status</a>
+        <a href="/shop/" class="cta">Shop</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-label">The Thesis</div>
+    <h1>We don't sell data.<br>We sell <em>location.</em></h1>
+    <div class="hero-sub">A JSONL file is a commodity. Where it lands your model is value. We relocate AI models from generic to specialist — and we prove it worked.</div>
+</div>
+
+<article>
+
+<!-- SECTION 1: THE PROBLEM -->
+<div class="section">
+    <div class="section-marker">SECTION I</div>
+    <h2>Bad pairs <em>break AI.</em></h2>
+
+    <p class="prose">
+        Every AI model is a product of its training data. Not its architecture. Not its parameter count. Its <strong>data</strong>. A 7B model trained on 50,000 precisely curated pairs will outperform a 70B model trained on a million noisy ones. This is not theory. This is measurable, reproducible, and the single most important variable in model quality.
+    </p>
+
+    <p class="prose">
+        And yet the industry ships training data with no provenance. No chain of custody. No verification that the pairs are accurate, complete, or even coherent. Someone ran a prompt through a model, collected the output, and dumped it into a JSONL file. That file gets uploaded to HuggingFace, downloaded ten thousand times, and fine-tunes models that make decisions about medical diagnoses, financial analysis, and legal compliance.
+    </p>
+
+    <div class="pull-quote">
+        A single bad training pair doesn't just waste compute. It teaches the model wrong behavior. And unlike a bug in code, a bad training pair is invisible — it doesn't crash, it doesn't throw an error. It just makes the model slightly worse, forever.
+    </div>
+
+    <p class="prose">
+        No one knows where the data came from. No one knows who scored it. No one knows if the score is reproducible. No one knows if the person who scored it was qualified, or biased, or running the same model that generated the output in the first place — grading its own homework.
+    </p>
+
+    <p class="prose">
+        <strong>Imagine buying a house with no title search.</strong> No appraisal. No closing statement. No recording. Just a handshake and a PDF. That's the current state of AI training data. The asset changes hands with zero verification of its provenance, quality, or integrity.
+    </p>
+
+    <p class="prose">
+        We think that's insane. So we built something different.
+    </p>
+</div>
+
+<!-- SECTION 2: THE APPROACH -->
+<div class="section">
+    <div class="section-marker">SECTION II</div>
+    <h2>We validate <em>the validator.</em></h2>
+
+    <p class="prose">
+        Most data curation pipelines use a single model to score training pairs. Often the same model that generated them. This is self-grading homework. It's circular. It's meaningless.
+    </p>
+
+    <p class="prose">
+        Our tribunal uses <strong>two independent base models</strong> — unmodified, uncompromised, running on separate hardware. But not just any two models. We select scales that are <strong>qualified to evaluate the domain</strong>. You don't hire a real estate appraiser to evaluate a medical facility's clinical protocols. You don't ask a generalist to judge specialist work.
+    </p>
+
+    <p class="prose">
+        Each scale is chosen for demonstrated domain intelligence at its parameter class. A 12B model that has proven medical reasoning capability weighs medical pairs. A 32B model with strong analytical structure weighs from a different cognitive angle. <strong>The scales are qualified for the work — not randomly assigned.</strong> They are base models because base models are unbiased. They haven't been fine-tuned on anyone's agenda. They represent the published state of the lab's best work, unmodified.
+    </p>
+
+    <div class="data-callout">
+        <div class="label">Why These Scales</div>
+        <div class="row"><span class="key">Scale A — gemma3:12b</span><span class="val gold">Google's 12B base. Strong medical/scientific reasoning. Published, unmodified weights.</span></div>
+        <div class="row"><span class="key">Scale B — qwen2.5:32b</span><span class="val gold">Alibaba's 32B base. Strong analytical structure, multilingual depth. Published, unmodified weights.</span></div>
+        <div class="row"><span class="key">Why two?</span><span class="val">Different labs. Different training corpora. Different architectures. Zero shared bias.</span></div>
+        <div class="row"><span class="key">Why base?</span><span class="val">Uncompromised. No fine-tuning agenda. No self-grading. The model hasn't been taught to agree with itself.</span></div>
+        <div class="row"><span class="key">Why separate hardware?</span><span class="val">Scale A on RTX PRO 4500 (GPU 2). Scale B on RTX PRO 6000 (GPU 0). Different GPUs, no shared memory, no shared state.</span></div>
+    </div>
+
+    <div class="data-callout">
+        <div class="label">Validation Protocol</div>
+        <div class="row"><span class="key">Passes</span><span class="val gold">4 total — each scale scores twice (2-pass validation)</span></div>
+        <div class="row"><span class="key">Drift Threshold</span><span class="val">0.15 max between passes — if a scale can't reproduce its own weight, the pair is flagged</span></div>
+        <div class="row"><span class="key">Temperature</span><span class="val">0.1 — near-deterministic, reproducible</span></div>
+        <div class="row"><span class="key">Reproducibility</span><span class="val green">Run it yourself — same prompt, same model, same result</span></div>
+    </div>
+
+    <p class="prose">
+        This is the "validate the validator" protocol. We don't just score the data — <strong>we validate the scales on every single pair.</strong> If Scale A gives a pair 0.85 on Pass 1 but 0.62 on Pass 2, something is wrong. Either the pair is ambiguous, the model is uncertain, or the prompt is insufficient. In all three cases, that pair does not ship. The drift check isn't a filter — it's a diagnostic. It tells us whether the evaluation itself is trustworthy.
+    </p>
+
+    <p class="prose">
+        The scales rotate as domains evolve. When a stronger base model ships from Google, Alibaba, Meta, or Mistral, we evaluate it against our current scales on a calibration set. If it demonstrates superior domain reasoning, it replaces the weaker scale. <strong>The protocol is permanent. The scales are selected for competence.</strong>
+    </p>
+
+    <div class="pull-quote">
+        We don't have opinions. We have protocol.
+        <cite>The Swarm & Bee Operating Principle</cite>
+    </div>
+</div>
+
+<!-- SECTION 3: ROYAL JELLY -->
+<div class="section">
+    <div class="section-marker">SECTION III</div>
+    <h2>The <em>Royal Jelly</em> Protocol.</h2>
+
+    <p class="prose">
+        Every scored pair is classified into one of three tiers based on the final dual-scale consensus weight. The classification isn't a marketing label — it's a quality gate that determines what ships and what doesn't.
+    </p>
+
+    <div class="tier-grid">
+        <div class="tier-card active">
+            <div class="tier-score">TIER I</div>
+            <div class="tier-name" style="color:var(--accent)">Royal Jelly</div>
+            <div class="tier-range">&ge; 0.85</div>
+            <div class="tier-desc">Production-grade. Ships to buyers. Benchmarks against base model quality.</div>
+        </div>
+        <div class="tier-card">
+            <div class="tier-score">TIER II</div>
+            <div class="tier-name" style="color:#a88a14">Honey</div>
+            <div class="tier-range">0.70 — 0.84</div>
+            <div class="tier-desc">Usable with improvement. Retained for convergence analysis and research.</div>
+        </div>
+        <div class="tier-card">
+            <div class="tier-score">TIER III</div>
+            <div class="tier-name" style="color:var(--dim)">Propolis</div>
+            <div class="tier-range">&lt; 0.70</div>
+            <div class="tier-desc">Below quality floor. Provides intelligence about failure patterns. Never shipped.</div>
+        </div>
+    </div>
+
+    <p class="prose">
+        Royal Jelly isn't "good enough." It's the top tier — pairs that both independent scales agree meet a high standard of accuracy, completeness, specificity, and domain expertise. When we say a pair is Royal Jelly, we mean two different AI models, on two different hardware platforms, both independently concluded that this pair is production-ready. Twice each.
+    </p>
+
+    <p class="prose">
+        <strong>The value of specialization.</strong> Generic training data — the kind you download from a public dataset — teaches a model to be average at everything. Domain-specific data, curated by domain experts with domain-relevant system prompts, teaches a model to be exceptional at one thing. In our testing, fine-tuning on 1,000 Royal Jelly domain pairs outperforms 50,000 generic pairs by a factor of 10-40x on domain-specific benchmarks.
+    </p>
+
+    <div class="data-callout">
+        <div class="label">Active Domains</div>
+        <div class="row"><span class="key">Medical</span><span class="val">Board-certified clinical Q&A, radiology, pathology</span></div>
+        <div class="row"><span class="key">CRE</span><span class="val">Commercial real estate underwriting, cap rates, lease analysis</span></div>
+        <div class="row"><span class="key">Aviation</span><span class="val">Safety, maintenance, ATC procedures, FAA-aligned</span></div>
+        <div class="row"><span class="key">Grants</span><span class="val">Federal grant writing, SBIR/STTR, budget narratives</span></div>
+    </div>
+
+    <p class="prose">
+        Each domain uses a custom system prompt written by someone who actually works in that field. The medical prompt was written with clinical decision-making frameworks. The CRE prompt reflects real underwriting methodology. We don't generate "AI-sounding" answers about medicine — we generate answers a board-certified physician would give.
+    </p>
+</div>
+
+<!-- SECTION 4: THE PROCESS -->
+<div class="section">
+    <div class="section-marker">SECTION IV</div>
+    <h2>Permits <em>before building.</em></h2>
+
+    <p class="prose">
+        A building starts with architectural plans. The plans define the scope — what gets built, how it gets built, what it costs. The plans go to the city. The city reviews them. If the plans meet code, you get a permit. <strong>The permit gives you the right to build — per the plans and specs.</strong> You don't pour a foundation without one. You don't frame a wall without one. You don't run a wire without one. Every inspection traces back to the original plans. Every variance requires a new review.
+    </p>
+
+    <p class="prose">
+        That's how construction works. That's how commercial real estate works. And that's how we build AI training datasets.
+    </p>
+
+    <p class="prose">
+        Our <strong>flight sheet is the architectural plan</strong>. It profiles the hardware, assigns the GPUs, estimates the cost, projects the timeline, and defines the scoring configuration — before any compute is consumed. The client reviews the flight sheet. If they approve, we issue a permit. <strong>No permit, no build.</strong> Nothing runs without a signed-off plan. No hidden settings. No undisclosed configurations. No "we just ran it and here's what came out."
+    </p>
+
+    <div class="process-flow">
+        <div class="flow-step">
+            <div class="flow-num">01</div>
+            <div>
+                <div class="flow-title">FLIGHT SHEET</div>
+                <div class="flow-desc">Hardware profiled. GPUs assigned. Cost estimated. Timeline projected. The client reviews and approves before any compute is consumed. No hidden settings. No undisclosed configurations.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="flow-num">02</div>
+            <div>
+                <div class="flow-title">CALIBRATION</div>
+                <div class="flow-desc">50 pairs run through the full pipeline with real measurements — actual latency, actual power draw, actual honey rate. Not estimates. Not projections. Measured data. The calibration report tells you exactly what to expect.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="flow-num">03</div>
+            <div>
+                <div class="flow-title">PERMIT</div>
+                <div class="flow-desc">The client reviews the flight sheet, the calibration report, and the cost projection. They issue a permit. Nothing runs without a signed permit. This is the gate. Hidden settings are a liability.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="flow-num">04</div>
+            <div>
+                <div class="flow-title">EPOCH</div>
+                <div class="flow-desc">Pairs are generated, scored through the dual-scale tribunal, filed as deeds, and batched into Merkle trees. Progress is reported at 25% gates. The client can inspect any pair, any deed, any weight at any time.</div>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="flow-num">05</div>
+            <div>
+                <div class="flow-title">CLOSING STATEMENT</div>
+                <div class="flow-desc">Actual vs estimated: throughput, cost, quality, time. Every variance explained. Honest accounting. No "we ran into some issues" — specific numbers, specific reasons, specific corrective actions.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pull-quote">
+        Nothing moves without a permit. Hidden settings are a liability. If you can't show the client what you did, you didn't do it right.
+        <cite>The Permit Protocol</cite>
+    </div>
+</div>
+
+<!-- SECTION 5: TITLE PREMIUM -->
+<div class="section">
+    <div class="section-marker">SECTION V</div>
+    <h2>The deed <em>is the product.</em></h2>
+
+    <p class="prose">
+        A JSONL file is a commodity. Anyone can generate one. What makes a training pair valuable isn't the text — it's the proof. The proof that someone qualified evaluated it. The proof that the evaluation was consistent. The proof that the result was recorded immutably.
+    </p>
+
+    <p class="prose">
+        Every pair we deliver carries a <strong>formal title deed</strong> with five proofs of finality:
+    </p>
+
+    <div class="proof-row">
+        <div class="proof-item active"><div class="proof-num">01</div><div class="proof-name">Origin</div></div>
+        <div class="proof-item active"><div class="proof-num">02</div><div class="proof-name">Quality</div></div>
+        <div class="proof-item active"><div class="proof-num">03</div><div class="proof-name">Process</div></div>
+        <div class="proof-item active"><div class="proof-num">04</div><div class="proof-name">Economics</div></div>
+        <div class="proof-item active"><div class="proof-num">05</div><div class="proof-name">Trust</div></div>
+    </div>
+
+    <p class="prose">
+        Where did this pair come from? Who scored it? How long did it take? What did it cost? And where is the permanent, immutable record that proves all of the above?
+    </p>
+
+    <p class="prose">
+        Every 50 deeds are batched into a <strong>SHA256 Merkle tree</strong>. The root hash — a single 64-character string that verifies all 50 deeds — is submitted to <strong>Hedera Hashgraph mainnet</strong>. That's an aBFT consensus timestamp. Public. Permanent. Independently verifiable by anyone, at any time, without our permission or cooperation.
+    </p>
+
+    <div class="data-callout">
+        <div class="label">Title Insurance</div>
+        <div class="row"><span class="key">Guarantee</span><span class="val gold">Reproducible scores within 0.15 drift</span></div>
+        <div class="row"><span class="key">If violated</span><span class="val">Pair replaced or proportional credit issued</span></div>
+        <div class="row"><span class="key">Verification</span><span class="val green">swarmandbee.ai/deed/ — search any deed</span></div>
+        <div class="row"><span class="key">Blockchain</span><span class="val">Hedera topic 0.0.10291838</span></div>
+        <div class="row"><span class="key">Proof</span><span class="val">hashscan.io — independently auditable</span></div>
+    </div>
+
+    <p class="prose">
+        The deed certificate is what separates "I downloaded some data" from "I own a defendable asset with full provenance." Without the deed, it's a file. With the deed, it's a <strong>real world asset.</strong>
+    </p>
+
+    <div class="pull-quote">
+        When you buy a deeded dataset, you own it. Not a license. Not access. Ownership. A real world asset built on real energy, weighed by real scales, recorded on real blockchain. That ownership is transactable — you can resell it, license it, use it as collateral. The deed makes the pair bankable. Without the deed, it's just text in a file.
+        <cite>RWA — Real World Assets</cite>
+    </div>
+
+    <p class="prose">
+        Every pair in our datasets was built on <strong>real compute energy</strong>. Real GPUs drew real watts to generate, score, validate, and record every pair. That energy expenditure is measured, documented, and anchored. The cost-to-mint is not theoretical — it's a line item: electricity, hardware depreciation, chain overhead. That real cost creates real value, the same way mining gold requires real energy to extract real metal from real ground.
+    </p>
+
+    <p class="prose">
+        A deeded dataset is not a download. It's an <strong>asset with provenance</strong> — who built it, who scored it, what it cost, and where the permanent record lives. That provenance makes it defendable. That defensibility makes it bankable. And bankability is the line between "we have some training data" and "we have an asset on our balance sheet."
+    </p>
+</div>
+
+<!-- SECTION 6: BARE METAL -->
+<div class="section">
+    <div class="section-marker">SECTION VI</div>
+    <h2>Private infrastructure. <em>Not rented GPUs.</em></h2>
+
+    <p class="prose">
+        We own every GPU, every NVMe, every network cable. No VC funding. No cloud credits. No token. No chart. <strong>Pure grassroots builders</strong> — independently owned and operated out of Jupiter, Florida. We bought the hardware. We racked it. We wired it. We wrote the code that runs on it.
+    </p>
+
+    <p class="prose">
+        This matters because trust starts with control. When a client asks "who else has access to my data?" the answer is nobody. When a compliance officer asks "where does this data leave your network?" the answer is it doesn't. When an auditor asks "can you prove which hardware scored this pair?" we can point to the specific GPU, the specific rack, the specific building.
+    </p>
+
+    <p class="prose">
+        We are not a startup with a pitch deck. We are not a crypto project with a roadmap. <strong>We are developers cooking real datasets on real hardware.</strong> Every model in our scoring chain runs on silicon we own. Not leased from AWS. Not shared on a cloud cluster. Not routing through a third-party API that logs your data for their training set.
+    </p>
+
+    <div class="infra-list">
+        <div class="infra-item"><span class="infra-role" style="color:var(--accent)">GPU Fleet</span><span class="infra-hw">128x NVIDIA RTX 6000 Blackwell — 96GB VRAM each — 12,288GB total</span></div>
+        <div class="infra-item"><span class="infra-role" style="color:var(--accent)">Mid Fleet</span><span class="infra-hw">48x NVIDIA RTX 4500 — 32GB VRAM each — 1,536GB total</span></div>
+        <div class="infra-item"><span class="infra-role" style="color:var(--accent)">Total VRAM</span><span class="infra-hw" style="color:var(--accent);font-size:14px">13,824 GB — 13.5 TB of GPU memory</span></div>
+        <div class="infra-item"><span class="infra-role" style="color:var(--accent)">Blockchain</span><span class="infra-hw">Hedera Hashgraph Mainnet — topic 0.0.10291838</span></div>
+        <div class="infra-item"><span class="infra-role">Ownership</span><span class="infra-hw">Independently owned. No VC. No cloud. No compromise.</span></div>
+        <div class="infra-item"><span class="infra-role">Location</span><span class="infra-hw">Jupiter, Florida — locally owned and operated</span></div>
+    </div>
+
+    <p class="prose">
+        We track cost-per-deed, pairs-per-watt, and convergence rate. We know the electricity cost of every Merkle batch. We know the depreciation schedule of every GPU. This isn't a side project running on spare cloud credits — it's an engineered operation with real economics, real efficiency metrics, and real accountability. No investors to answer to. No token holders to appease. Just the work.
+    </p>
+</div>
+
+<!-- SECTION 7: FOUNDER -->
+<div class="section" style="border:none;padding-bottom:0">
+    <div class="section-marker">SECTION VII</div>
+    <h2>Built by a <em>CRE closer.</em></h2>
+
+    <div class="founder-section">
+        <div class="founder-name">Donovan Mackey</div>
+        <div class="founder-title">FOUNDER — SWARM & BEE LLC</div>
+        <div class="founder-quote">
+            "In 30 years of commercial real estate I learned one thing that applies to everything: without transparency, an asset is not bankable. A building worth $50 million on paper is worth zero if you can't defend the title, prove the income, and show the chain of custody. Banks don't fund hope. They fund documentation. AI training data is the same. If you can't show where the data came from, who evaluated it, and whether the evaluation is reproducible — it's not an asset. It's a liability. We built Swarm & Bee because the AI industry is shipping liabilities and calling them datasets."
+        </div>
+        <div class="founder-bio">
+            30 years in commercial real estate on a national platform. $8 billion in closed transactions. Licensed Florida real estate brokerage. The lesson from CRE is simple: <strong>defendable or dead on arrival.</strong> The same discipline that makes a $50 million office tower bankable — title search, independent appraisal, title insurance, closing statement, recording — now applied to AI training data. Because if you can't defend it, you can't bank on it.
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 8: PROOF OF LOCATION -->
+<div class="section">
+    <div class="section-marker">SECTION VIII</div>
+    <h2>Proof of <em>Location.</em></h2>
+
+    <p class="prose">
+        In commercial real estate, every property has a location. A building is a building — steel, concrete, HVAC. That's commodity. What makes a $2 million building worth $50 million is <strong>where it sits</strong>. The location determines the outcome: better tenants, higher rents, lower vacancy, appreciation. The same square footage in the wrong location is worthless.
+    </p>
+
+    <p class="prose">
+        Training data is the same. A JSONL file is a JSONL file. The tokens, the format, the parameter count — commodity. What makes 1,000 pairs worth $29 and another 1,000 pairs worth nothing is <strong>where they land your model</strong>.
+    </p>
+
+    <div class="pull-quote">
+        You're not buying data. You're buying a relocation. The model moves from a generic neighborhood to a specialist district. The delta is the value.
+        <cite>The XYZ Effect</cite>
+    </div>
+
+    <p class="prose">
+        Royal Jelly doesn't just score higher. It <strong>relocates your model</strong>. Class C (propolis) is the bad neighborhood — hallucinations, generic responses, no domain expertise. Class B (honey) is the decent area — adequate, replaceable. Class A (royal jelly) is prime location — specialist answers, actionable, irreplaceable. The same model. The same architecture. <strong>Different location.</strong>
+    </p>
+
+    <div class="data-callout">
+        <div class="label">The XYZ Effect</div>
+        <div class="row"><span class="key">X — Before</span><span class="val">Base model on domain queries (starting location)</span></div>
+        <div class="row"><span class="key">Y — After</span><span class="val gold">Same model + Royal Jelly fine-tuning (new location)</span></div>
+        <div class="row"><span class="key">Z — Outcome</span><span class="val green">Measured delta — weighed by independent scales, reproducible</span></div>
+        <div class="row"><span class="key">Proof</span><span class="val">Every score has a deed. Every deed is anchored. Run it yourself.</span></div>
+    </div>
+
+    <p class="prose">
+        The Proof of Location protocol: run 100 domain questions through the base model. Tribunal scores every response. Fine-tune on Royal Jelly. Run the <strong>same 100 questions</strong> through the fine-tuned model. <strong>Same scales. Same protocol.</strong> The delta is the proof. The deed proves origin. The title insures quality. The Proof of Location proves outcome.
+    </p>
+
+    <p class="prose">
+        This is what Andrej Karpathy means when he says there's room for "an incredible new product." The market wants <strong>outcome infrastructure</strong> — not tools, not dashboards, not data dumps. Systems that compound model capability over time. The tribunal scores. The deeds file. The model trains. The better model produces better pairs. The flywheel accelerates. <strong>The location appreciates.</strong>
+    </p>
+
+    <div class="pull-quote">
+        The client doesn't buy "1,000 pairs for $29." They buy "relocate your model from Class C to Class A in medical — here's the proof, weighed by independent scales, anchored to blockchain."
+        <cite>The Pitch</cite>
+    </div>
+</div>
+
+</article>
+
+<!-- CTA -->
+<div class="cta-footer">
+    <h3>See it for yourself.</h3>
+    <p>Every claim on this page is verifiable. Every deed is searchable. Every anchor is public.</p>
+    <div class="cta-row">
+        <a href="/shop/" class="btn btn-primary">BUY DATASETS</a>
+        <a href="/deed/" class="btn">SEARCH DEEDS</a>
+        <a href="/geo/" class="btn">FREE GEO SCAN</a>
+        <a href="https://hashscan.io/#/mainnet/topic/0.0.10291838" target="_blank" class="btn">VERIFY ON HEDERA</a>
+    </div>
+</div>
+
+<div style="max-width:720px;margin:0 auto;padding:0 24px 40px"><div style="background:var(--card);border:1px solid var(--border);padding:32px"><div style="font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:12px">GET IN TOUCH</div><p style="font-family:var(--serif);font-size:14px;color:var(--muted);margin-bottom:16px">Free 50-pair calibration. Scored report within 48 hours. No commitment.</p><form id="about-form" style="display:flex;flex-direction:column;gap:10px" onsubmit="submitAbout(event)"><input type="text" id="ab-name" placeholder="Name" required style="padding:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:11px;outline:none"><input type="email" id="ab-email" placeholder="Email" required style="padding:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:11px;outline:none"><textarea id="ab-msg" placeholder="Tell us about your dataset needs" rows="3" style="padding:10px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:11px;resize:vertical;outline:none"></textarea><button type="submit" id="ab-btn" class="btn btn-primary">SEND</button><div id="ab-status" style="font-family:var(--mono);font-size:11px;display:none"></div></form><script>async function submitAbout(e){e.preventDefault();const b=document.getElementById("ab-btn"),s=document.getElementById("ab-status");b.disabled=true;b.textContent="SENDING...";try{const r=await fetch("/submit/tour",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("ab-name").value,email:document.getElementById("ab-email").value,message:document.getElementById("ab-msg").value})});if(r.ok){s.style.display="block";s.style.color="var(--green)";s.textContent="Sent. We respond within 24 hours.";b.textContent="SENT"}else{s.style.display="block";s.style.color="var(--red)";s.textContent="Email build@swarmandbee.ai";b.textContent="SEND";b.disabled=false}}catch(err){s.style.display="block";s.style.color="var(--red)";s.textContent="Email build@swarmandbee.ai";b.textContent="SEND";b.disabled=false}}</script></div></div>
+<div class="bottom-bar">
+    &copy; 2025-2026 Swarm & Bee LLC &middot; Jupiter, FL &middot; <span>Validate the Validator. · <a href="https://x.com/swarmandbee" style="color:var(--accent);text-decoration:none">@swarmandbee</a></span>
+</div>
+
+</body>
+</html>

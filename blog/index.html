@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swarm & Bee — News & Updates</title>
+<meta name="description" content="Latest updates from Swarm & Bee. Tribunal scoring, new domains, model training, fleet status, and product launches.">
+<meta property="og:title" content="Swarm & Bee News">
+<meta property="og:description" content="Latest from the AI training data refinery. Live scoring updates, new domains, product launches.">
+<meta property="og:image" content="https://swarmandbee.ai/cards/og-blog.png">
+<meta property="og:url" content="https://swarmandbee.ai/blog/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://swarmandbee.ai/blog/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"https://swarmandbee.ai/blog/#blog","name":"Swarm 0026 Bee News","url":"https://swarmandbee.ai/blog/","description":"Latest updates from Swarm 0026 Bee. Tribunal scoring, new domains, model training, fleet status, and product launches.","publisher":{"@id":"https://swarmandbee.ai/#organization"},"blogPost":[{"@type":"BlogPosting","headline":"Three Experiments, Five Coordinates — The Eval Page","datePublished":"2026-04-05","dateModified":"2026-04-05","url":"https://swarmandbee.ai/blog/#eval-launch","description":"We ran 3 controlled experiments on our scoring methodology, discovered specificity is the corpus quality gap, and published everything.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/cards/og-blog.png"},{"@type":"BlogPosting","headline":"10,000 Deeds — The Tribunal Never Sleeps","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#10k-deeds","description":"The autonomous tribunal crossed 10,000 deeds. Every one scored by two independent base models.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"},{"@type":"BlogPosting","headline":"SwarmGEO Launches — Free AI Visibility Scanner","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#geo-launch","description":"Free tool that scans any URL across 6 dimensions of Generative Engine Optimization.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"},{"@type":"BlogPosting","headline":"Grants Domain Goes Live — 1,000+ Royal Jelly Scored","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#grants-live","description":"Grants is now the second domain available for purchase on SwarmShop.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"},{"@type":"BlogPosting","headline":"SwarmShop with Stripe Checkout — Buy Datasets in 60 Seconds","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#shop-launch","description":"Dataset marketplace with Stripe checkout. Pick, pay, build, download.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"},{"@type":"BlogPosting","headline":"Gemma 4 31B — 68% Through Training","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#gemma4-training","description":"swarmGrant-Gemma4-31B training on 35,957 Royal Jelly pairs. Beating Gemma 12B baseline.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"},{"@type":"BlogPosting","headline":"24/7 Tribunal Runner — The Swarm is Autonomous","datePublished":"2026-04-04","dateModified":"2026-04-04","url":"https://swarmandbee.ai/blog/#tribunal-runner","description":"Tribunal runner is a permanent systemd service. 777 pairs per hour, zero intervention.","author":{"@id":"https://swarmandbee.ai/#founder"},"publisher":{"@id":"https://swarmandbee.ai/#organization"},"image":"https://swarmandbee.ai/og-image.png"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04040a;--card:#090912;--border:#141420;--text:#c8c8d0;--muted:#7a7a90;--dim:#505068;--accent:#d4a017;--green:#22c55e;--blue:#4a9eff;--mono:'JetBrains Mono',monospace;--serif:'Cormorant Garamond',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--serif);background:var(--bg);color:var(--text)}
+nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700;text-decoration:none}
+.nav-links{display:flex;gap:12px;font-family:var(--mono);font-size:10px}
+.nav-links a{color:var(--dim);text-decoration:none;letter-spacing:1px}.nav-links a:hover{color:var(--accent)}
+.nav-links a.cta{color:#04040a;background:var(--accent);padding:5px 12px;font-weight:700}
+.main{max-width:720px;margin:0 auto;padding:80px 20px 60px}
+h1{font-size:32px;font-weight:400;margin-bottom:8px}h1 em{color:var(--accent);font-style:italic}
+.sub{font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:40px}
+.post{border-bottom:1px solid var(--border);padding:32px 0}
+.post:first-child{padding-top:0}
+.post-date{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:2px}
+.post-title{font-size:22px;font-weight:500;margin:8px 0;line-height:1.3}
+.post-body{font-size:15px;color:var(--muted);line-height:1.8;margin-top:12px}
+.post-body strong{color:var(--text);font-weight:600}
+.post-tag{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:2px;padding:3px 8px;border:1px solid var(--border);color:var(--dim);margin-right:6px;margin-top:12px}
+.post-tag.live{color:var(--green);border-color:var(--green)}
+.post-data{background:var(--card);border:1px solid var(--border);padding:12px 16px;margin:16px 0;font-family:var(--mono);font-size:11px;line-height:1.8}
+.footer{text-align:center;padding:32px;font-family:var(--mono);font-size:9px;color:var(--dim);border-top:1px solid var(--border)}
+.footer a{color:var(--accent);text-decoration:none}
+.live-stat{display:inline-block;background:var(--card);border:1px solid var(--border);padding:4px 10px;font-family:var(--mono);font-size:11px;margin:4px 2px}
+</style>
+</head>
+<body>
+<nav>
+    <a href="/" class="nav-logo">SWARM & BEE</a>
+    <div class="nav-links">
+        <a href="/about/">About</a>
+        <a href="/geo/">GEO</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/status/">Status</a>
+        <a href="/shop/" class="cta">Shop</a>
+    </div>
+</nav>
+<div class="main">
+    <h1>News & <em>Updates</em></h1>
+    <div class="sub">From the refinery floor. What we're building, scoring, and shipping.</div>
+
+    <!-- LIVE STATS -->
+    <div style="margin-bottom:32px" id="live-bar">
+        <div style="font-family:var(--mono);font-size:8px;color:var(--accent);letter-spacing:2px;margin-bottom:8px">LIVE STATS</div>
+        <div id="live-stats">Loading...</div>
+    </div>
+
+    <!-- POST 8 — FIRST PER-DIMENSION DEED -->
+    <div class="post" id="first-dimensions">
+        <div class="post-date">APRIL 5, 2026 — AFTERNOON</div>
+        <div class="post-title">First Deed With Location Coordinates — The Inspection Report Ships</div>
+        <div class="post-body">
+            <strong>SB-2026-0405-019819</strong> is the first deed in production that carries five dimension scores from each scale. Ten data points instead of two. The property inspection, not just the appraisal.
+            <br><br>
+            In commercial real estate, an appraisal says "this property is worth $850K." An inspection report says <em>why</em> — and what would make it worth more. That's what every deed now carries.
+            <br><br>
+            <div style="background:var(--card);border:1px solid var(--border);padding:16px;margin:16px 0;font-family:var(--mono);font-size:11px;line-height:2">
+                <div style="font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">DEED SB-2026-0405-019819 — LOCATION COORDINATES</div>
+                <div style="display:flex;gap:40px;flex-wrap:wrap">
+                    <div>
+                        <div style="color:#505068;font-size:9px;letter-spacing:2px;margin-bottom:4px">SCALE A (gemma3:12b)</div>
+                        <div>accuracy         <span style="color:#d4a017">0.90</span></div>
+                        <div>completeness     <span style="color:#d4a017">0.95</span></div>
+                        <div>specificity      <span style="color:#7a7a90">0.85</span></div>
+                        <div>structure         <span style="color:#d4a017">0.90</span></div>
+                        <div>domain_expertise <span style="color:#7a7a90">0.80</span></div>
+                        <div style="border-top:1px solid #141420;margin-top:4px;padding-top:4px">composite        <span style="color:#d4a017;font-weight:700">0.88</span></div>
+                    </div>
+                    <div>
+                        <div style="color:#505068;font-size:9px;letter-spacing:2px;margin-bottom:4px">SCALE B (qwen2.5:32b)</div>
+                        <div>accuracy         <span style="color:#d4a017">0.95</span></div>
+                        <div>completeness     <span style="color:#d4a017">0.92</span></div>
+                        <div>specificity      <span style="color:#7a7a90">0.85</span></div>
+                        <div>structure         <span style="color:#d4a017">0.90</span></div>
+                        <div>domain_expertise <span style="color:#d4a017">0.88</span></div>
+                        <div style="border-top:1px solid #141420;margin-top:4px;padding-top:4px">composite        <span style="color:#d4a017;font-weight:700">0.90</span></div>
+                    </div>
+                </div>
+                <div style="margin-top:8px;color:#22c55e">FINAL: 0.89 ROYAL JELLY | DRIFT: 0.00</div>
+            </div>
+            Both scales independently scored <strong>specificity at 0.85</strong> and <strong>structure at 0.90</strong> — identical scores from two completely different model architectures. That's not coincidence. That's architecture-independent agreement at the dimension level.
+            <br><br>
+            Specificity at 0.85 tells the client exactly what to fix: more concrete numbers, named programs, specific dollar amounts. The deed doesn't just rate — it <strong>prescribes</strong>.
+            <br><br>
+            Every deed from this point forward carries 10 data points. The 19,598 scored before today carry the original dual-scale format. Clean historical break. The glass wall just got five dimensions thicker.
+            <br><br>
+            <a href="/deed/" style="color:var(--accent)">Search any deed →</a> · <a href="/eval/" style="color:var(--accent)">Read the methodology →</a>
+        </div>
+        <div class="post-data">
+            10 data points per deed | 5 dimensions × 2 scales | specificity = 0.85 (both scales agree) | structure = 0.90 (identical)
+        </div>
+        <span class="post-tag live">SHIPPED</span>
+        <span class="post-tag">DEED SCHEMA</span>
+        <span class="post-tag">DIMENSIONS</span>
+        <span class="post-tag">GLASS WALL</span>
+    </div>
+
+    <!-- POST 7 — EVAL LAUNCH -->
+    <div class="post" id="eval-launch">
+        <div class="post-date">APRIL 5, 2026</div>
+        <div class="post-title">Three Experiments, Five Coordinates — The Eval Page</div>
+        <div class="post-body">
+            We ran <strong>three controlled experiments</strong> on our scoring methodology in one session. 1,600+ scoring calls across 600 pairs. Every result published — including the ones that failed.
+            <br><br>
+            <strong>EXP-001: Position Bias.</strong> The MT-Bench paper says LLM judges score differently based on content order. We tested it on 600 pairs. Delta: +0.0064. Below significance. Our scales are position-neutral.
+            <br><br>
+            <strong>EXP-002: Few-Shot Calibration.</strong> Auto-CoT research says scoring examples improve consistency. We tested 3 tier-spanning exemplars. Agreement dropped 1.2%. The zero-shot prompt is more robust. Published as a negative result — because negative results prevent repeating mistakes.
+            <br><br>
+            <strong>EXP-003: Per-Dimension Scoring.</strong> Instead of one holistic score, we scored each of five dimensions independently. Agreement improved 1.0%. Score spread compressed 21%. And we discovered the <strong>five coordinates</strong> — the first X-ray of our corpus quality.
+            <br><br>
+            The finding: <strong>specificity is the quality gap</strong>. Structure scores 0.968. Domain expertise 0.940. Accuracy 0.930. But specificity — concrete numbers, named entities, actionable steps — sits at 0.849. That's the curb appeal problem. Now we know exactly what to fix.
+            <br><br>
+            In CRE terms: a single score is an appraisal. Five dimension scores are a property inspection. The deed becomes an inspection report that tells the buyer not just <em>what</em> something is worth, but <em>why</em> — and what would make it worth more.
+            <br><br>
+            Every experiment, every result, every methodology is now public.
+            <br><br>
+            <a href="/eval/" style="color:var(--accent)">Read the full evaluation methodology →</a>
+        </div>
+        <div class="post-data">
+            3 experiments | 1,600+ scoring calls | 600 eval pairs | 99% scale agreement | specificity = 0.849 (quality gap)
+        </div>
+        <span class="post-tag live">NEW PAGE</span>
+        <span class="post-tag">RESEARCH</span>
+        <span class="post-tag">EVAL</span>
+        <span class="post-tag">GLASS WALL</span>
+    </div>
+
+    <!-- POST 6 — 10K MILESTONE -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026 — LATE</div>
+        <div class="post-title">10,000 Deeds — The Tribunal Never Sleeps</div>
+        <div class="post-body">
+            Today the autonomous tribunal crossed <strong>10,000 deeds</strong>. Every one scored by two independent base models. Every batch sealed in a Merkle tree. Every root anchored to Hedera mainnet.
+            <br><br>
+            The tribunal runner is a systemd service on swarmrails. It loads pairs, sends them to Scale A (gemma3:12b on an RTX PRO 6000) and Scale B (qwen2.5:32b on a separate RTX 3090), validates the scores across two passes, and files the deed. The deed recorder on the edge box picks up every scored pair and files it to PostgreSQL + NAS + Merkle batch within 30 seconds.
+            <br><br>
+            <strong>Nobody touched it. Nobody monitored it. Nobody intervened.</strong> 767 pairs per hour, 24 hours a day.
+            <br><br>
+            The grants domain crossed 5,000 Royal Jelly. Medical holds at 4,295. Two domains selling on the shop. Eight more in the queue.
+            <br><br>
+            We don't sell training data. We sell relocation. Your model moves from generic to specialist. We prove it worked.
+            <br><br>
+            <a href="/chain/" style="color:var(--accent)">Watch the tribunal work</a> · <a href="/deed/" style="color:var(--accent)">Search any deed</a> · <a href="/shop/" style="color:var(--accent)">Buy a package</a>
+        </div>
+        <div class="post-data">
+            10,405 deeds | 9,539 Royal Jelly | 208 Merkle batches | 767 pairs/hr | 2 domains selling
+        </div>
+        <span class="post-tag live">MILESTONE</span>
+        <span class="post-tag">10K DEEDS</span>
+        <span class="post-tag">TRIBUNAL</span>
+    </div>
+
+    <!-- POST 5 -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026</div>
+        <div class="post-title">SwarmGEO Launches — Free AI Visibility Scanner</div>
+        <div class="post-body">
+            <strong>How does AI see your website?</strong> We launched SwarmGEO — a free tool that scans any URL and scores it across 6 dimensions of Generative Engine Optimization. The scan is powered by Gemma 3 4B running on our Xeon w9-3475X Sapphire Rapids, completing full AI-powered analysis in under 3 seconds.
+            <br><br>
+            GEO is the new SEO. Google ranked pages. AI models cite content. Traditional SEO optimized for crawlers — GEO optimizes for understanding. Our scanner evaluates structured data, content clarity, entity density, citation readiness, authority signals, and technical access.
+            <br><br>
+            <a href="/geo/" style="color:var(--accent)">Try it free — no signup required →</a>
+        </div>
+        <span class="post-tag live">LIVE</span>
+        <span class="post-tag">GEO</span>
+        <span class="post-tag">PRODUCT LAUNCH</span>
+    </div>
+
+    <!-- POST 4 -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026</div>
+        <div class="post-title">Grants Domain Goes Live — 1,000+ Royal Jelly Scored</div>
+        <div class="post-body">
+            The autonomous tribunal runner scored its way through the first 1,000+ grant pairs. <strong>Grants is now the second domain available for purchase</strong> on SwarmShop, joining medical. Every grant pair covers SBIR/STTR, NEA, DOE, NIH — real federal grant writing with domain-expert system prompts.
+            <br><br>
+            The grants dataset was scored entirely by the 24/7 tribunal runner — no human intervention. Scale A (gemma3:12b) on swarmrails GPU1, Scale B (qwen2.5:32b) on the Whale rig. 777 pairs/hour, 2-pass validation, automatic deed filing via the edge recorder.
+        </div>
+        <div class="post-data">
+            Grants: 1,003 Royal Jelly | Avg score: 0.87 | Starter package: $29
+        </div>
+        <span class="post-tag live">LIVE</span>
+        <span class="post-tag">GRANTS</span>
+        <span class="post-tag">TRIBUNAL</span>
+    </div>
+
+    <!-- POST 3 -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026</div>
+        <div class="post-title">SwarmShop with Stripe Checkout — Buy Datasets in 60 Seconds</div>
+        <div class="post-body">
+            The dataset marketplace is fully operational. <strong>Pick a domain, choose a package, pay with Stripe, receive a ZIP with 9 files</strong> — 5 training formats, deed certificates, offering memorandum, quality report, and package manifest. Delivery is instant via email.
+            <br><br>
+            Every package ships with full provenance: dual-scale scores, scale reasoning, Merkle batch proofs, and a closing statement showing cost-to-mint vs title premium. This isn't a download — it's a closing.
+            <br><br>
+            <a href="/shop/" style="color:var(--accent)">Browse datasets →</a>
+        </div>
+        <span class="post-tag live">LIVE</span>
+        <span class="post-tag">SHOP</span>
+        <span class="post-tag">STRIPE</span>
+    </div>
+
+    <!-- POST 2 -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026</div>
+        <div class="post-title">Gemma 4 31B — 68% Through Training</div>
+        <div class="post-body">
+            The swarmGrant-Gemma4-31B model is cooking on GPU0 (RTX PRO 6000 Blackwell, 300W, 99% utilization). Training on 35,957 Royal Jelly pairs — grants, finance, company DNA. QLoRA r=64, 3 epochs, eval loss trending down: 0.7534 → 0.6339 → 0.5919 → 0.5663 → 0.5378 → 0.5250.
+            <br><br>
+            <strong>Already beating the Gemma 12B baseline</strong> (0.58 eval loss) with 32% of training still to go. This will be the strongest domain-specific model in the fleet.
+        </div>
+        <div class="post-data">
+            Step 2188/3204 (68%) | ETA: ~18h | Eval: 0.5250 | 300W 81°C
+        </div>
+        <span class="post-tag">TRAINING</span>
+        <span class="post-tag">GEMMA 4</span>
+    </div>
+
+    <!-- POST 1 -->
+    <div class="post">
+        <div class="post-date">APRIL 4, 2026</div>
+        <div class="post-title">24/7 Tribunal Runner — The Swarm is Autonomous</div>
+        <div class="post-body">
+            The tribunal runner is now a permanent systemd service scoring pairs around the clock. Domain order: grants (smallest) → aviation → medical → CRE (largest). At 777 pairs/hour, the full 1.3M pair corpus will be scored in ~65 days of continuous operation.
+            <br><br>
+            The pipeline: tribunal runner scores → deed recorder files → Merkle batcher seals → shop updates in real time. <strong>Zero human intervention.</strong> The swarm scores while we sleep.
+        </div>
+        <div class="post-data">
+            7 services | 4 machines | 14/14 watchdog checks | 1.3M pairs queued
+        </div>
+        <span class="post-tag live">ACTIVE</span>
+        <span class="post-tag">INFRASTRUCTURE</span>
+    </div>
+
+</div>
+
+<div class="footer">
+    SWARM & BEE · Jupiter, FL · <a href="https://x.com/swarmandbee">@swarmandbee</a> · <a href="/">swarmandbee.ai</a><br><br>
+    <span style="color:var(--accent)">Validate the Validator.</span>
+</div>
+
+<script>
+fetch('/deed/api/stats').then(r=>r.json()).then(d=>{
+    document.getElementById('live-stats').innerHTML=
+        `<span class="live-stat" style="color:var(--accent)">${d.total.toLocaleString()} deeds</span>`+
+        `<span class="live-stat">${d.batches} batches</span>`+
+        `<span class="live-stat" style="color:var(--accent)">${(d.tiers['royal-jelly']||0).toLocaleString()} RJ</span>`+
+        `<span class="live-stat">${Object.keys(d.domains).length} domains</span>`+
+        `<span class="live-stat">${d.remaining} scoring</span>`;
+}).catch(()=>{document.getElementById('live-stats').textContent='offline'});
+</script>
+</body>
+</html>

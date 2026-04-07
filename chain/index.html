@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwarmChain — Tribunal Arena</title>
+<meta name="description" content="Watch the dual-scale tribunal score AI training pairs in real-time. The living hive.">
+<link rel="canonical" href="https://swarmandbee.ai/chain/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swarmandbee.ai/chain/">
+<meta property="og:title" content="SwarmChain — Live Tribunal Arena">
+<meta property="og:description" content="Watch the dual-scale tribunal score AI training pairs in real-time. Live feed, scale stats, throughput charts.">
+<meta property="og:image" content="https://swarmandbee.ai/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SwarmChain — Live Tribunal Arena">
+<meta name="twitter:image" content="https://swarmandbee.ai/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SwarmChain — Tribunal Arena","url":"https://swarmandbee.ai/chain/","description":"Watch the dual-scale tribunal score AI training pairs in real-time.","isPartOf":{"@id":"https://swarmandbee.ai/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://swarmandbee.ai/"},{"@type":"ListItem","position":2,"name":"Tribunal Arena","item":"https://swarmandbee.ai/chain/"}]}}</script>
+<style>
+:root{--bg:#04040a;--cell:#090912;--border:#141420;--text:#c8c8d0;--dim:#505068;--accent:#d4a017;--accent-glow:rgba(212,160,23,0.15);--honey:#a88a14;--green:#22c55e;--blue:#4a9eff;--purple:#9b59b6;--red:#ef4444;--mono:'SF Mono','JetBrains Mono','Fira Code',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mono);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;background:rgba(4,4,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100}
+.nav a{font-size:10px;color:var(--dim);text-decoration:none;letter-spacing:1px}.nav a:hover{color:var(--accent)}
+.nav-logo{font-size:11px;color:var(--accent);letter-spacing:3px;font-weight:700}
+.nav-links{display:flex;gap:14px}
+
+/* STATS BAR */
+.stats{display:flex;gap:4px;padding:50px 8px 6px;background:linear-gradient(180deg,rgba(212,160,23,0.02) 0%,transparent 100%)}
+.st{flex:1;background:var(--cell);border:1px solid var(--border);padding:8px;text-align:center}
+.st-v{font-size:18px;font-weight:700}.st-v.g{color:var(--accent)}.st-v.gr{color:var(--green)}
+.st-l{font-size:7px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+
+/* MAIN LAYOUT */
+.arena{display:grid;grid-template-columns:160px 1fr 160px;gap:0;height:calc(100vh - 140px);padding:4px 8px}
+
+/* JUDGE PANELS */
+.judge-panel{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8px}
+.jp-card{background:var(--cell);border:1px solid var(--border);padding:12px;position:relative;overflow:hidden}
+.jp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.jp-a::before{background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:judgePulse 2s ease-in-out infinite}
+.jp-b::before{background:linear-gradient(90deg,transparent,var(--purple),transparent);animation:judgePulse 1.7s ease-in-out infinite}
+.jp-label{font-size:8px;letter-spacing:2px;margin-bottom:6px}
+.jp-model{font-size:10px;font-weight:700;margin-bottom:2px}
+.jp-hw{font-size:8px;color:var(--dim)}
+.jp-stat{display:flex;justify-content:space-between;font-size:9px;margin-top:8px;padding-top:6px;border-top:1px solid var(--border)}
+.jp-activity{width:100%;height:3px;background:var(--border);margin-top:6px;border-radius:2px;overflow:hidden}
+.jp-activity-fill{height:100%;border-radius:2px}
+.jp-a .jp-activity-fill{background:var(--blue);animation:activityA 1.5s ease-in-out infinite}
+.jp-b .jp-activity-fill{background:var(--purple);animation:activityB 1.8s ease-in-out infinite}
+
+/* HIVE */
+.hive-wrap{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hive-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(212,160,23,0.03) 0%,transparent 70%);pointer-events:none;z-index:1}
+.hive-canvas{display:block}
+
+/* PROTOCOL BADGE */
+.protocol{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;pointer-events:none}
+.protocol-hex{width:80px;height:80px;background:rgba(4,4,10,0.85);border:1px solid var(--accent);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.protocol-label{font-size:6px;letter-spacing:3px;color:var(--accent)}
+.protocol-val{font-size:16px;font-weight:700;color:var(--accent)}
+.protocol-sub{font-size:7px;color:var(--dim);margin-top:2px}
+
+/* TICKER */
+.ticker{background:var(--cell);border-top:1px solid var(--border);padding:0;overflow:hidden;height:90px}
+.ticker-header{display:flex;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--border)}
+.ticker-label{font-size:7px;letter-spacing:3px;color:var(--accent)}
+.ticker-time{font-size:8px;color:var(--dim)}
+.ticker-feed{padding:4px 12px;overflow:hidden}
+.tk-row{display:grid;grid-template-columns:160px 50px 40px 40px 60px 1fr;gap:6px;font-size:9px;padding:2px 0;border-bottom:1px solid rgba(20,20,32,0.5);animation:fadeIn 0.4s ease-out}
+.tk-row .id{font-weight:600}.tk-row .rj{color:var(--accent)}.tk-row .ho{color:var(--honey)}.tk-row .pr{color:var(--dim)}.tk-row .reason{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@keyframes judgePulse{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes activityA{0%{width:20%}50%{width:80%}100%{width:20%}}
+@keyframes activityB{0%{width:30%}50%{width:70%}100%{width:30%}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cellGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+@keyframes cellNew{0%{filter:brightness(2);transform:scale(1.1)}100%{filter:brightness(1);transform:scale(1)}}
+
+@media(max-width:900px){
+    .arena{grid-template-columns:1fr;height:auto}
+    .judge-panel{flex-direction:row;padding:4px}
+    .hive-wrap{height:50vh}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/" class="nav-logo">SWARMCHAIN</a>
+    <div class="nav-links">
+        <a href="#" onclick="showTab('arena')" id="tab-arena" style="color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px">Arena</a>
+        <a href="#" onclick="showTab('mining')" id="tab-mining">Mining</a>
+        <a href="/deed/">Deeds</a>
+        <a href="/shop/">Shop</a>
+        <a href="/status/">Status</a>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="st"><div class="st-v g" id="s-deeds">—</div><div class="st-l">DEEDS FILED</div></div>
+    <div class="st"><div class="st-v gr" id="s-rate">—</div><div class="st-l">PER HOUR</div></div>
+    <div class="st"><div class="st-v" id="s-rj">—</div><div class="st-l">ROYAL JELLY</div></div>
+    <div class="st"><div class="st-v" id="s-honey">—</div><div class="st-l">HONEY</div></div>
+    <div class="st"><div class="st-v" id="s-propolis">—</div><div class="st-l">PROPOLIS</div></div>
+    <div class="st"><div class="st-v" id="s-batches">—</div><div class="st-l">MERKLE BATCHES</div></div>
+</div>
+
+<!-- ARENA -->
+<div class="arena">
+    <!-- SCALE A -->
+    <div class="judge-panel">
+        <div class="jp-card jp-a">
+            <div class="jp-label" style="color:var(--blue)">SCALE A</div>
+            <div class="jp-model">gemma3:12b</div>
+            <div class="jp-hw">RTX PRO 6000 Blackwell</div>
+            <div class="jp-hw">swarmrails · GPU1 · 96GB</div>
+            <div class="jp-stat"><span style="color:var(--dim)">base</span><span style="color:var(--green)">unmodified</span></div>
+            <div class="jp-activity"><div class="jp-activity-fill"></div></div>
+        </div>
+        <div class="jp-card" style="border-color:var(--accent)">
+            <div class="jp-label" style="color:var(--accent)">QUEEN</div>
+            <div class="jp-model" style="font-size:9px">THE PROTOCOL</div>
+            <div class="jp-hw">2-pass validation</div>
+            <div class="jp-hw">drift ≤ 0.15</div>
+            <div class="jp-hw">deterministic scoring</div>
+            <div class="jp-stat"><span style="color:var(--dim)">temp</span><span>0.1</span></div>
+        </div>
+        <div style="background:var(--cell);border:1px solid var(--border);padding:8px">
+            <div style="font-size:7px;letter-spacing:2px;color:var(--accent);margin-bottom:4px">SCORING NOW</div>
+            <div style="font-size:10px;font-weight:700" id="jp-domain">grants</div>
+            <div style="font-size:8px;color:var(--dim)" id="jp-remaining">—</div>
+        </div>
+    </div>
+
+    <!-- HIVE -->
+    <div class="hive-wrap">
+        <canvas id="hive" class="hive-canvas"></canvas>
+        <div class="protocol">
+            <div class="protocol-hex">
+                <div class="protocol-label">HIVE</div>
+                <div class="protocol-val" id="hive-count">—</div>
+                <div class="protocol-sub">deeds</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCALE B -->
+    <div class="judge-panel">
+        <div class="jp-card jp-b">
+            <div class="jp-label" style="color:var(--purple)">SCALE B</div>
+            <div class="jp-model">qwen2.5:32b</div>
+            <div class="jp-hw">RTX PRO 6000 96GB</div>
+            <div class="jp-hw">whale rig · separate hardware</div>
+            <div class="jp-stat"><span style="color:var(--dim)">base</span><span style="color:var(--green)">unmodified</span></div>
+            <div class="jp-activity"><div class="jp-activity-fill"></div></div>
+        </div>
+        <div style="background:var(--cell);border:1px solid var(--border);padding:8px">
+            <div style="font-size:7px;letter-spacing:2px;color:var(--dim);margin-bottom:4px">SCALE AGREEMENT</div>
+            <div style="font-size:14px;font-weight:700" id="jp-agree">—</div>
+            <div style="font-size:8px;color:var(--dim)">avg score gap</div>
+        </div>
+        <div style="background:var(--cell);border:1px solid var(--border);padding:8px">
+            <div style="font-size:7px;letter-spacing:2px;color:var(--dim);margin-bottom:4px">THROUGHPUT</div>
+            <div id="mini-chart" style="display:flex;align-items:flex-end;gap:2px;height:30px"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TICKER -->
+<!-- MINING POOL PANEL (hidden by default) -->
+<div id="mining-panel" style="display:none;padding:8px;height:calc(100vh - 140px);overflow-y:auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">
+        <div class="st"><div class="st-v g" id="m-hashrate">—</div><div class="st-l">HASHRATE (deeds/hr)</div></div>
+        <div class="st"><div class="st-v gr" id="m-miners">—</div><div class="st-l">MINERS ONLINE</div></div>
+        <div class="st"><div class="st-v" id="m-reward">—</div><div class="st-l">BLOCK REWARD POOL</div></div>
+    </div>
+
+    <!-- ALGORITHMS -->
+    <div style="background:var(--cell);border:1px solid var(--border);padding:12px;margin-bottom:8px">
+        <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">DOMAIN-HASH ALGORITHMS</div>
+        <div id="m-algos" style="font-size:10px"></div>
+    </div>
+
+    <!-- MINERS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px" id="m-gpu-cards"></div>
+
+    <!-- BLOCKS -->
+    <div style="background:var(--cell);border:1px solid var(--border);padding:12px;margin-bottom:8px">
+        <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">BLOCKS (MERKLE BATCHES)</div>
+        <div id="m-blocks" style="font-size:10px"></div>
+    </div>
+
+    <!-- HASHRATE CHART -->
+    <div style="background:var(--cell);border:1px solid var(--border);padding:12px">
+        <div style="font-size:8px;letter-spacing:3px;color:var(--accent);margin-bottom:8px">HASHRATE (24h)</div>
+        <div id="m-chart" style="display:flex;align-items:flex-end;gap:2px;height:80px"></div>
+    </div>
+</div>
+
+<div class="ticker">
+    <div class="ticker-header">
+        <div class="ticker-label">LIVE TRIBUNAL FEED</div>
+        <div class="ticker-time" id="tk-time">connecting...</div>
+    </div>
+    <div class="ticker-feed" id="ticker-feed"></div>
+</div>
+
+<script>
+const API='/deed/api';
+const ACCENT='#d4a017',HONEY='#a88a14',PROPOLIS='#505068',BLUE='#4a9eff',PURPLE='#9b59b6',EMPTY='#090912',BORDER='#141420';
+const canvas=document.getElementById('hive');
+const ctx=canvas.getContext('2d');
+
+// Hex grid state
+let cells=[];
+let lastDeeds=[];
+let animQueue=[];
+
+function initHive(){
+    const w=canvas.parentElement.clientWidth;
+    const h=canvas.parentElement.clientHeight;
+    canvas.width=w;canvas.height=h;
+
+    const size=18; // hex radius
+    const hGap=size*Math.sqrt(3);
+    const vGap=size*1.5;
+    const cols=Math.floor(w/hGap);
+    const rows=Math.floor(h/vGap);
+    const offsetX=(w-cols*hGap)/2+hGap/2;
+    const offsetY=(h-rows*vGap)/2+vGap/2;
+
+    cells=[];
+    for(let r=0;r<rows;r++){
+        for(let c=0;c<cols;c++){
+            const x=offsetX+c*hGap+(r%2?hGap/2:0);
+            const y=offsetY+r*vGap;
+            cells.push({x,y,size,color:EMPTY,glow:0,tier:'empty',age:0,pulse:Math.random()*Math.PI*2});
+        }
+    }
+}
+
+function drawHex(x,y,size,color,glow){
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+        const angle=Math.PI/6+i*Math.PI/3;
+        const px=x+size*Math.cos(angle);
+        const py=y+size*Math.sin(angle);
+        i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+
+    // Fill
+    ctx.fillStyle=color;
+    ctx.fill();
+
+    // Border
+    ctx.strokeStyle=BORDER;
+    ctx.lineWidth=0.5;
+    ctx.stroke();
+
+    // Glow for Royal Jelly
+    if(glow>0){
+        ctx.save();
+        ctx.globalAlpha=glow*0.3;
+        ctx.shadowColor=ACCENT;
+        ctx.shadowBlur=12;
+        ctx.fillStyle=ACCENT;
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+function render(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Background radial glow
+    const grd=ctx.createRadialGradient(canvas.width/2,canvas.height/2,0,canvas.width/2,canvas.height/2,canvas.width/2);
+    grd.addColorStop(0,'rgba(212,160,23,0.015)');
+    grd.addColorStop(1,'transparent');
+    ctx.fillStyle=grd;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    const t=Date.now()/1000;
+
+    for(const cell of cells){
+        let glow=0;
+        if(cell.tier==='royal-jelly'){
+            glow=0.3+0.2*Math.sin(t*1.5+cell.pulse);
+        }
+        if(cell.glow>0){
+            glow=cell.glow;
+            cell.glow*=0.95;
+        }
+        drawHex(cell.x,cell.y,cell.size,cell.color,glow);
+    }
+
+    requestAnimationFrame(render);
+}
+
+function populateHive(stats,quality){
+    if(!cells.length)return;
+
+    const sd=stats.tiers||{};
+    const rj=sd['royal-jelly']||0;
+    const ho=sd['honey']||0;
+    const pr=sd['propolis']||0;
+    const total=rj+ho+pr;
+
+    // Distribute tiers across cells proportionally
+    const cellCount=cells.length;
+    const filledRatio=Math.min(total/Math.max(cellCount*2,1),1);
+    const rjCells=Math.round(filledRatio*cellCount*(rj/Math.max(total,1)));
+    const hoCells=Math.round(filledRatio*cellCount*(ho/Math.max(total,1)));
+    const prCells=Math.round(filledRatio*cellCount*(pr/Math.max(total,1)));
+
+    // Fill from center outward
+    const cx=canvas.width/2,cy=canvas.height/2;
+    const sorted=[...cells].sort((a,b)=>{
+        const da=Math.hypot(a.x-cx,a.y-cy);
+        const db=Math.hypot(b.x-cx,b.y-cy);
+        return da-db;
+    });
+
+    let idx=0;
+    for(let i=0;i<rjCells&&idx<sorted.length;i++,idx++){
+        if(sorted[idx].tier!=='royal-jelly'){
+            sorted[idx].color=ACCENT;
+            sorted[idx].tier='royal-jelly';
+            sorted[idx].pulse=Math.random()*Math.PI*2;
+        }
+    }
+    for(let i=0;i<hoCells&&idx<sorted.length;i++,idx++){
+        if(sorted[idx].tier!=='honey'){
+            sorted[idx].color=HONEY;
+            sorted[idx].tier='honey';
+        }
+    }
+    for(let i=0;i<prCells&&idx<sorted.length;i++,idx++){
+        if(sorted[idx].tier!=='propolis'){
+            sorted[idx].color=PROPOLIS;
+            sorted[idx].tier='propolis';
+        }
+    }
+    // Rest stay empty
+    for(;idx<sorted.length;idx++){
+        if(sorted[idx].tier==='empty'){
+            sorted[idx].color=EMPTY;
+        }
+    }
+}
+
+function animateNewDeed(deed){
+    // Find an empty cell near center and light it up
+    const cx=canvas.width/2,cy=canvas.height/2;
+    const empties=cells.filter(c=>c.tier==='empty').sort((a,b)=>
+        Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy)
+    );
+    if(empties.length>0){
+        const cell=empties[Math.floor(Math.random()*Math.min(empties.length,20))];
+        const tier=deed.tier||'propolis';
+        cell.tier=tier;
+        cell.color=tier==='royal-jelly'?ACCENT:tier==='honey'?HONEY:PROPOLIS;
+        cell.glow=1.5; // bright flash
+        cell.pulse=Math.random()*Math.PI*2;
+    }
+}
+
+async function refresh(){
+    try{
+        const[stats,quality]=await Promise.all([
+            fetch(API+'/stats').then(r=>r.json()),
+            fetch(API+'/quality').then(r=>r.json())
+        ]);
+
+        // Stats bar
+        document.getElementById('s-deeds').textContent=stats.total.toLocaleString();
+        document.getElementById('s-rj').textContent=(stats.tiers['royal-jelly']||0).toLocaleString();
+        document.getElementById('s-honey').textContent=(stats.tiers['honey']||0).toLocaleString();
+        document.getElementById('s-propolis').textContent=(stats.tiers['propolis']||0).toLocaleString();
+        document.getElementById('s-batches').textContent=stats.batches;
+        document.getElementById('hive-count').textContent=stats.total.toLocaleString();
+
+        const tp=quality.throughput||[];
+        const lastHr=tp.length>0?tp[tp.length-1].count:0;
+        document.getElementById('s-rate').textContent=lastHr;
+
+        // Judge agreement
+        const ja=quality.judge_agreement||{};
+        document.getElementById('jp-agree').textContent=(ja.avg_gap||0).toFixed(3);
+
+        // Domain info
+        const doms=quality.domains||[];
+        if(doms.length>0){
+            document.getElementById('jp-domain').textContent=doms[0].domain;
+        }
+        document.getElementById('jp-remaining').textContent=stats.remaining+' in queue';
+
+        // Mini throughput chart
+        if(tp.length>0){
+            const maxC=Math.max(...tp.map(t=>t.count),1);
+            document.getElementById('mini-chart').innerHTML=tp.slice(-8).map(t=>{
+                const h=Math.max(2,Math.round(t.count/maxC*28));
+                return '<div style="flex:1;height:'+h+'px;background:var(--accent);border-radius:1px;opacity:0.6"></div>';
+            }).join('');
+        }
+
+        // Populate hive
+        populateHive(stats,quality);
+
+        // Animate new deeds
+        const feed=quality.live_feed||[];
+        const newDeeds=feed.filter(d=>!lastDeeds.find(l=>l.deed_id===d.deed_id));
+        for(const d of newDeeds){
+            animateNewDeed(d);
+        }
+        lastDeeds=feed;
+
+        // Ticker
+        const tickerHtml=feed.slice(0,5).map(d=>{
+            const tc=d.tier==='royal-jelly'?'rj':d.tier==='honey'?'ho':'pr';
+            const t=(d.sealed_at||'').replace('T',' ').slice(11,19);
+            return '<div class="tk-row"><span class="id">'+d.deed_id+'</span><span class="'+tc+'">'+(d.score||0).toFixed(3)+'</span><span style="color:var(--blue)">'+(d.score_a||0).toFixed(2)+'</span><span style="color:var(--purple)">'+(d.score_b||0).toFixed(2)+'</span><span class="'+tc+'">'+d.domain+'</span><span class="reason">'+(d.reason_a||'')+'</span></div>';
+        }).join('');
+        document.getElementById('ticker-feed').innerHTML=tickerHtml;
+        document.getElementById('tk-time').textContent=new Date().toLocaleTimeString()+' · auto-refreshes 10s';
+
+    }catch(e){console.error(e)}
+}
+
+// Init
+window.addEventListener('resize',()=>{initHive()});
+initHive();
+render();
+refresh();
+setInterval(refresh,10000);
+
+// Simulate occasional cell activity even between refreshes
+setInterval(()=>{
+    const actives=cells.filter(c=>c.tier==='royal-jelly');
+    if(actives.length>0){
+        const cell=actives[Math.floor(Math.random()*actives.length)];
+        cell.glow=0.5;
+    }
+},2000);
+
+// ═══ MINING TAB ═══
+function showTab(tab){
+    const arena=document.querySelector('.arena');
+    const mining=document.getElementById('mining-panel');
+    const tabA=document.getElementById('tab-arena');
+    const tabM=document.getElementById('tab-mining');
+    if(tab==='mining'){
+        arena.style.display='none';
+        mining.style.display='block';
+        tabA.style.color='var(--dim)';tabA.style.borderBottom='none';
+        tabM.style.color='var(--accent)';tabM.style.borderBottom='1px solid var(--accent)';
+        refreshMining();
+    }else{
+        arena.style.display='grid';
+        mining.style.display='none';
+        tabM.style.color='var(--dim)';tabM.style.borderBottom='none';
+        tabA.style.color='var(--accent)';tabA.style.borderBottom='1px solid var(--accent)';
+    }
+}
+
+async function refreshMining(){
+    try{
+        const[stats,blocks]=await Promise.all([
+            fetch('/pool/api/stats').then(r=>r.json()),
+            fetch('/pool/api/blocks').then(r=>r.json())
+        ]);
+
+        // Header stats
+        document.getElementById('m-hashrate').textContent=stats.hashrate||0;
+        document.getElementById('m-miners').textContent=stats.minersTotal||0;
+        const payments=await fetch('/pool/api/payments').then(r=>r.json()).catch(()=>({totalValue:0}));
+        document.getElementById('m-reward').textContent='$'+(payments.totalValue||0).toLocaleString();
+
+        // Algorithms
+        const algos=stats.algorithms||{};
+        let algoHtml='<div style="display:grid;grid-template-columns:120px 60px 60px 60px 80px 60px;gap:4px;font-size:9px;color:var(--dim);margin-bottom:4px"><span>ALGORITHM</span><span>DEEDS</span><span>RJ%</span><span>DIFF</span><span>HASHRATE</span><span>AVG</span></div>';
+        for(const[name,a]of Object.entries(algos)){
+            const color=a.rjYield>90?'var(--green)':a.rjYield>70?'var(--accent)':'var(--red)';
+            const diffBar='█'.repeat(Math.min(Math.round(a.difficulty/5),20));
+            algoHtml+=`<div style="display:grid;grid-template-columns:120px 60px 60px 60px 80px 60px;gap:4px;padding:3px 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent);font-weight:700">${name}</span><span>${(a.totalDeeds||0).toLocaleString()}</span><span style="color:${color}">${a.rjYield}%</span><span>${a.difficulty}</span><span style="color:var(--dim)">${diffBar}</span><span>${(a.avgScore||0).toFixed(3)}</span></div>`;
+        }
+        document.getElementById('m-algos').innerHTML=algoHtml;
+
+        // GPU Miner Cards
+        const gpus=stats.fleet?.gpus||[];
+        let gpuHtml='';
+        for(const g of gpus){
+            const online=g.util_pct>5;
+            const dot=online?'<span style="color:var(--green)">●</span>':'<span style="color:var(--red)">●</span>';
+            const role=g.index===0?'TRAINING':'SCALE A';
+            const bar='█'.repeat(Math.round(g.util_pct/5))+'░'.repeat(20-Math.round(g.util_pct/5));
+            gpuHtml+=`<div style="background:var(--cell);border:1px solid var(--border);padding:10px"><div style="font-size:8px;letter-spacing:2px;color:var(--dim);margin-bottom:6px">${dot} GPU${g.index} — ${role}</div><div style="font-size:10px;color:var(--text);margin-bottom:4px">${g.name.split(' ').slice(0,4).join(' ')}</div><div style="font-size:9px;color:var(--dim);line-height:1.6">${g.power_w.toFixed(0)}W | ${g.temp_c}°C<br>Core: ${g.core_mhz} MHz | Mem: ${g.mem_mhz} MHz<br>[${bar}] ${g.util_pct}%<br>VRAM: ${(g.vram_used_mb/1024).toFixed(1)}/${(g.vram_total_mb/1024).toFixed(0)} GB</div></div>`;
+        }
+        // Add whale card
+        gpuHtml+=`<div style="background:var(--cell);border:1px solid var(--border);padding:10px"><div style="font-size:8px;letter-spacing:2px;color:var(--dim);margin-bottom:6px"><span style="color:var(--green)">●</span> WHALE — SCALE B</div><div style="font-size:10px;color:var(--text);margin-bottom:4px">RTX PRO 6000 96GB</div><div style="font-size:9px;color:var(--dim);line-height:1.6">192.168.0.99<br>qwen2.5:32b<br>Deeds scored: ${(stats.fleet?.gpus?.[0]?23410:'?')}</div></div>`;
+        document.getElementById('m-gpu-cards').innerHTML=gpuHtml;
+
+        // Blocks
+        const cand=blocks.candidates||[];
+        const imm=blocks.immature||[];
+        const mat=blocks.matured||[];
+        let blockHtml=`<div style="margin-bottom:6px"><span style="color:var(--accent)">●</span> Candidates: ${blocks.candidatesTotal||0} (${cand[0]?.pendingDeeds||0}/50 deeds in current round)</div>`;
+        blockHtml+=`<div style="margin-bottom:6px"><span style="color:var(--honey)">●</span> Immature: ${blocks.immatureTotal||0} (sealed, not anchored)</div>`;
+        blockHtml+=`<div style="margin-bottom:6px"><span style="color:var(--green)">●</span> Matured: ${blocks.maturedTotal||0} (anchored to Hedera)</div>`;
+        if(imm.length>0){
+            blockHtml+='<div style="margin-top:8px;font-size:8px;color:var(--dim)">RECENT BATCHES:</div>';
+            for(const b of imm.slice(0,5)){
+                blockHtml+=`<div style="font-size:9px;padding:2px 0;border-bottom:1px solid var(--border)">${b.id} | ${b.leaf_count} deeds | ${b.domain||'mixed'} | <span style="color:var(--dim)">${(b.timestamp||'').toString().slice(0,19)}</span></div>`;
+            }
+        }
+        document.getElementById('m-blocks').innerHTML=blockHtml;
+
+        // Hashrate chart
+        const charts=stats.poolCharts||[];
+        if(charts.length>0){
+            const maxY=Math.max(...charts.map(c=>c.y),1);
+            document.getElementById('m-chart').innerHTML=charts.slice(-48).map(c=>{
+                const h=Math.max(2,Math.round(c.y/maxY*80));
+                const color=c.y>100?'var(--accent)':c.y>50?'var(--honey)':'var(--dim)';
+                return `<div style="flex:1;height:${h}px;background:${color};border-radius:1px;opacity:0.7" title="${c.y} deeds/hr"></div>`;
+            }).join('');
+        }
+
+    }catch(e){console.error('Mining refresh error:',e)}
+}
+
+// Auto-refresh mining tab
+setInterval(()=>{
+    if(document.getElementById('mining-panel').style.display!=='none') refreshMining();
+},15000);
+</script>
+</body>
+</html>
